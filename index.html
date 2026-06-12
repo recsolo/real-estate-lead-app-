@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indy Home Compass — Buy or Sell a Home in Indianapolis, Step by Step</title>
+<meta name="description" content="Free step-by-step guidance for buying or selling a home in Indianapolis. Real numbers, honest answers, and a straight answer about what your home is worth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-900:#0C1018;
+  --ink-800:#131927;
+  --ink-700:#1C2435;
+  --line:#2A3349;
+  --brass:#C9A45C;
+  --brass-soft:#E3C98F;
+  --text-hi:#F2EFE8;
+  --text-lo:#9AA3B5;
+  --ok:#5FB58B;
+  --warn:#D9A441;
+  --hot:#D96C4F;
+  --radius:14px;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink-900);color:var(--text-hi);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--brass);text-decoration:none}
+a:hover{color:var(--brass-soft)}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.2;color:var(--text-hi)}
+h1{font-size:clamp(1.9rem,5vw,3rem)}
+h2{font-size:clamp(1.5rem,3.5vw,2.1rem)}
+h3{font-size:1.15rem}
+p{color:var(--text-lo)}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.alt{background:var(--ink-800)}
+.eyebrow{color:var(--brass);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.lead{font-size:1.1rem}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(12,16,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:16px;height:64px}
+.wordmark{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--text-hi);white-space:nowrap}
+.wordmark svg{width:26px;height:26px}
+.nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav-links a{color:var(--text-lo);font-size:.9rem;font-weight:500;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.nav-links a:hover{color:var(--text-hi)}
+.nav .btn{margin-left:8px;white-space:nowrap}
+@media(max-width:720px){
+  .nav-inner{flex-wrap:wrap;height:auto;padding:10px 0}
+  .nav .btn{display:none}
+  .nav-links{width:100%;margin-left:0}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:10px;border:1px solid var(--brass);background:var(--brass);color:var(--ink-900);font-family:var(--font-body);font-size:.95rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s;text-align:center}
+.btn:hover{background:var(--brass-soft);border-color:var(--brass-soft);color:var(--ink-900)}
+.btn-ghost{background:transparent;color:var(--brass)}
+.btn-ghost:hover{background:rgba(201,164,92,.1);color:var(--brass-soft)}
+.btn-sm{min-height:36px;padding:6px 14px;font-size:.85rem}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* cards */
+.card{background:var(--ink-700);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.grid{display:grid;gap:20px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:720px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* forms */
+label{display:block;font-size:.9rem;font-weight:500;color:var(--text-hi);margin-bottom:6px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],input[type=password],input[type=url],select,textarea{
+  width:100%;min-height:48px;padding:12px 14px;background:var(--ink-800);border:1px solid var(--line);border-radius:10px;color:var(--text-hi);font-family:var(--font-body);font-size:1rem}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:1px;border-color:var(--brass)}
+.field{margin-bottom:16px}
+.hint{font-size:.8rem;color:var(--text-lo);margin-top:4px}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--text-lo);font-weight:400;cursor:pointer}
+.check input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--brass);flex:none}
+.radio-list{display:grid;gap:10px}
+.radio-card{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--ink-800);border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500;color:var(--text-hi);font-size:.95rem}
+.radio-card:hover{border-color:var(--brass)}
+.radio-card input{width:18px;height:18px;min-height:0;accent-color:var(--brass);flex:none}
+.radio-card.sel{border-color:var(--brass);background:rgba(201,164,92,.08)}
+.form-err{color:var(--hot);font-size:.85rem;margin-top:8px;display:none}
+
+/* progress dots */
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:24px}
+.dots span{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots span.on{background:var(--brass)}
+
+/* hero */
+.hero{padding:84px 0 64px}
+.hero p.lead{max-width:640px;margin:16px 0 36px}
+.fork-card{display:block;text-align:left;cursor:pointer}
+.fork-card h3{font-size:1.4rem;margin:14px 0 8px}
+.fork-card .go{color:var(--brass);font-weight:600;font-size:.9rem;margin-top:14px;display:inline-block}
+.fork-card:hover{border-color:var(--brass)}
+.brass-bar{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--brass);border-radius:var(--radius);padding:16px 22px;background:rgba(201,164,92,.06)}
+.brass-bar p{color:var(--text-hi);font-weight:500}
+
+/* roadmap journey line */
+.roadmap{position:relative;padding-left:34px;max-width:760px}
+.roadmap::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--brass),rgba(201,164,92,.25))}
+.step{position:relative;margin-bottom:14px;background:var(--ink-700);border:1px solid var(--line);border-radius:var(--radius)}
+.step::before{content:attr(data-n);position:absolute;left:-34px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--ink-900);border:2px solid var(--brass);color:var(--brass);font-size:.75rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+.step summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;color:var(--text-hi);display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.step summary::-webkit-details-marker{display:none}
+.step summary::after{content:"+";color:var(--brass);font-size:1.3rem;font-weight:400;flex:none}
+.step[open] summary::after{content:"–"}
+.step-body{padding:0 22px 20px;border-top:1px solid var(--line)}
+.step-body p,.step-body li{color:var(--text-lo);font-size:.95rem}
+.step-body ul{padding-left:20px;margin:10px 0}
+.step-body li{margin-bottom:6px}
+.step-body .soft-cta{margin-top:16px}
+
+/* FAQ */
+.faq details{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--ink-700)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:600;color:var(--text-hi);display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brass);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq .faq-body{padding:0 20px 16px}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:99px;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.badge-hot{background:rgba(217,108,79,.16);color:var(--hot)}
+.badge-warm{background:rgba(217,164,65,.16);color:var(--warn)}
+.badge-cold{background:rgba(95,181,139,.16);color:var(--ok)}
+.badge-unsynced{background:rgba(217,108,79,.16);color:var(--hot)}
+
+/* calculators */
+.result-box{margin-top:20px;padding:20px;border:1px solid var(--brass);border-radius:10px;background:rgba(201,164,92,.05);display:none}
+.result-big{font-family:var(--font-display);font-size:1.9rem;color:var(--brass);font-weight:700}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:14px 0;border:1px solid var(--line)}
+.bar div{min-width:2px}
+.bar-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--text-lo)}
+.bar-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.fine{font-size:.78rem;color:var(--text-lo);margin-top:14px;font-style:italic}
+.capture-after{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.capture-after .row{display:flex;gap:10px}
+.capture-after .row input{flex:1}
+@media(max-width:720px){.capture-after .row{flex-direction:column}}
+
+/* chat */
+.chat-fab{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:9px;background:var(--brass);color:var(--ink-900);border:none;border-radius:99px;padding:13px 20px;font-weight:600;font-size:.95rem;font-family:var(--font-body);cursor:pointer;box-shadow:0 4px 24px rgba(0,0,0,.45)}
+.chat-fab:hover{background:var(--brass-soft)}
+.chat-fab svg{width:20px;height:20px}
+.chat-panel{position:fixed;right:18px;bottom:18px;z-index:90;width:380px;max-width:calc(100vw - 36px);height:560px;max-height:calc(100vh - 36px);background:var(--ink-800);border:1px solid var(--line);border-radius:var(--radius);display:none;flex-direction:column;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.chat-panel.open{display:flex}
+@media(max-width:720px){.chat-panel{right:0;bottom:0;width:100vw;max-width:100vw;height:100vh;max-height:100dvh;border-radius:0}}
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--ink-700)}
+.chat-head svg{width:22px;height:22px}
+.chat-head b{font-family:var(--font-display)}
+.chat-head .sub{font-size:.75rem;color:var(--text-lo)}
+.chat-close{margin-left:auto;background:none;border:none;color:var(--text-lo);font-size:1.4rem;cursor:pointer;padding:4px 10px;min-height:44px}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:.92rem;line-height:1.5;white-space:pre-wrap}
+.msg-bot{background:var(--ink-700);border:1px solid var(--line);color:var(--text-hi);align-self:flex-start;border-bottom-left-radius:4px}
+.msg-user{background:var(--brass);color:var(--ink-900);align-self:flex-end;border-bottom-right-radius:4px}
+.msg-bot a{text-decoration:underline}
+.chat-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.chat-quick button{background:transparent;border:1px solid var(--brass);color:var(--brass);border-radius:99px;padding:7px 13px;font-size:.8rem;cursor:pointer;font-family:var(--font-body)}
+.chat-quick button:hover{background:rgba(201,164,92,.1)}
+.chat-foot{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-foot input{flex:1;min-height:44px}
+.chat-capture{background:var(--ink-700);border:1px solid var(--brass);border-radius:12px;padding:14px;align-self:flex-start;max-width:92%}
+.chat-capture .field{margin-bottom:10px}
+.typing{color:var(--text-lo);font-size:.85rem;align-self:flex-start;padding:4px 14px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(5,8,14,.7);padding:0}
+.modal.open{display:flex}
+.modal-box{background:var(--ink-800);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:28px 24px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto}
+@media(min-width:721px){.modal{align-items:center;padding:24px}.modal-box{border-radius:var(--radius)}}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.modal-close{background:none;border:none;color:var(--text-lo);font-size:1.5rem;cursor:pointer;min-height:44px;min-width:44px}
+
+/* admin */
+.admin-bar{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+.admin-bar button{background:var(--ink-700);border:1px solid var(--line);color:var(--text-lo);padding:9px 16px;border-radius:99px;font-size:.88rem;font-weight:500;cursor:pointer;font-family:var(--font-body);min-height:40px}
+.admin-bar button.on{background:var(--brass);border-color:var(--brass);color:var(--ink-900);font-weight:600}
+.banner{padding:12px 16px;border-radius:10px;font-size:.9rem;font-weight:500;margin-bottom:14px}
+.banner-hot{background:rgba(217,108,79,.14);border:1px solid var(--hot);color:var(--hot)}
+.banner-warn{background:rgba(217,164,65,.12);border:1px solid var(--warn);color:var(--warn)}
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--ink-700);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.stat b{display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--brass)}
+.stat span{font-size:.75rem;color:var(--text-lo)}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:260px;gap:14px;overflow-x:auto;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+.col{background:var(--ink-800);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:120px}
+.col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-lo);margin-bottom:10px;font-family:var(--font-body)}
+.lead-card{background:var(--ink-700);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;cursor:pointer}
+.lead-card:hover{border-color:var(--brass)}
+.lead-card b{display:block;font-size:.95rem}
+.lead-card .meta{font-size:.75rem;color:var(--text-lo);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lead-card .due{color:var(--hot);font-weight:600}
+.note-log{max-height:180px;overflow-y:auto;margin:10px 0}
+.note-log div{font-size:.85rem;border-left:2px solid var(--line);padding:4px 10px;margin-bottom:8px;color:var(--text-lo)}
+.note-log b{color:var(--text-hi);font-size:.75rem;display:block}
+.quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;font-size:.9rem;margin:12px 0}
+.kv span{color:var(--text-lo)}
+.score-list{font-size:.82rem;color:var(--text-lo);margin:6px 0 12px;padding-left:18px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 80px;background:var(--ink-800)}
+footer p{font-size:.82rem;margin-bottom:10px}
+footer .admin-link{color:#3a4359;font-size:.75rem}
+footer .admin-link:hover{color:var(--text-lo)}
+footer details{margin:10px 0}
+footer summary{color:var(--brass);font-size:.82rem;cursor:pointer}
+
+/* views + motion */
+.view{display:none}
+.view.active{display:block}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fade{opacity:1;transform:none;transition:none}
+}
+.hidden{display:none!important}
+.center{text-align:center}
+.mt{margin-top:16px}.mb{margin-bottom:16px}
+.success-icon{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="wordmark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="14.5,9.5 11,11 9.5,14.5 13,13" fill="#C9A45C" stroke="none"/></svg>
+      Indy Home Compass
+    </a>
+    <div class="nav-links">
+      <a href="#sell">Sell</a>
+      <a href="#buy">Buy</a>
+      <a href="#value">What's My Home Worth</a>
+      <a href="#tools">Tools</a>
+      <a href="#" data-open-chat>Ask the Guide</a>
+    </div>
+    <a href="#value" class="btn">Get My Home Value</a>
+  </div>
+</nav>
+
+<!-- ============ HOME ============ -->
+<main id="view-home" class="view">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Indianapolis · Free Guidance · No Pressure</p>
+      <h1>Buying or selling a home in Indianapolis? Start here.</h1>
+      <p class="lead">Free step-by-step guidance, real numbers, and a straight answer about what your home is worth — from a licensed local pro.</p>
+      <div class="grid grid-2">
+        <a class="card fork-card fade" href="#sell">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 21v-6h6v6"/></svg>
+          <h3>I'm Selling</h3>
+          <p>What your home is worth, what selling really costs, and how to walk away with the most money — explained step by step.</p>
+          <span class="go">Start the seller roadmap →</span>
+        </a>
+        <a class="card fork-card fade" href="#buy">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <h3>I'm Buying</h3>
+          <p>Find out if you're ready, what you can actually afford, and how to win a house in this market — without the jargon.</p>
+          <span class="go">Start the buyer roadmap →</span>
+        </a>
+      </div>
+      <div class="brass-bar fade">
+        <p>Just curious what your home is worth?</p>
+        <a href="#value" class="btn btn-ghost">60-second home value check →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <p class="eyebrow">Free Tools</p>
+      <h2 class="mb">Run your numbers in under a minute</h2>
+      <div class="grid grid-3">
+        <div class="card fade">
+          <h3>Net Proceeds Calculator</h3>
+          <p class="mt">Selling? See what you'd actually walk away with after commission, closing costs, and payoff.</p>
+          <a class="btn btn-ghost btn-sm mt" href="#tools" data-tool="proceeds">Calculate proceeds</a>
+        </div>
+        <div class="card fade">
+          <h3>Affordability Calculator</h3>
+          <p class="mt">Buying? Get a realistic price range based on your income, debts, and down payment.</p>
+          <a class="btn btn-ghost btn-sm mt" href="#tools" data-tool="afford">Check affordability</a>
+        </div>
+        <div class="card fade">
+          <h3>Buyer Readiness Quiz</h3>
+          <p class="mt">Eight quick questions. Find out if you're ready to buy — and exactly what to do next if you're not.</p>
+          <a class="btn btn-ghost btn-sm mt" href="#tools" data-tool="quiz">Take the quiz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <p class="eyebrow">Who's Behind This</p>
+      <h2 class="mb">A local guide, not a sales funnel</h2>
+      <div class="card fade" style="max-width:760px">
+        <p>Indy Home Compass is run by <strong style="color:var(--text-hi)">Mike N.</strong>, a licensed Indiana real estate referral professional affiliated with Carpenter Realtors. We don't list homes — we guide you and connect you with proven local agents when you're ready. No pressure, no spam.</p>
+        <p class="mt">Every home value report is prepared personally — by a human, from real local comps — not spit out by an algorithm. When you're ready for an agent, you get matched with someone vetted, not whoever paid for the lead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="container">
+      <p class="eyebrow">Common Questions</p>
+      <h2 class="mb">FAQ</h2>
+      <div class="faq fade" style="max-width:760px">
+        <details>
+          <summary>Is this free?</summary>
+          <div class="faq-body"><p>Yes — everything on this site is free: the guides, the calculators, the quiz, the home value report, and the agent match. If you end up buying or selling with an agent we connect you with, the brokerage pays a standard referral fee. You never pay us anything.</p></div>
+        </details>
+        <details>
+          <summary>Do you sell my info?</summary>
+          <div class="faq-body"><p>No. Plainly: your information is never sold and never shared with anyone except the one vetted agent you ask to be connected with. You can request deletion at any time.</p></div>
+        </details>
+        <details>
+          <summary>Are you a real estate agent?</summary>
+          <div class="faq-body"><p>Mike holds an Indiana real estate license held in referral status with Carpenter Realtors. That means he can legally guide you and refer you to an active agent, but doesn't list homes, show property, or negotiate deals himself.</p></div>
+        </details>
+        <details>
+          <summary>What's a "referral professional"?</summary>
+          <div class="faq-body"><p>A licensed real estate professional whose license is parked with a brokerage for referral purposes. They connect buyers and sellers with full-time active agents and are paid a referral fee by the brokerage when a deal closes — at no cost to you.</p></div>
+        </details>
+        <details>
+          <summary>How accurate is the home value report?</summary>
+          <div class="faq-body"><p>More accurate than an instant algorithm, because a human prepares it from recent comparable sales near your home. It's still an informational estimate — not an appraisal — but it's a real starting number, and you can ask questions about it.</p></div>
+        </details>
+        <details>
+          <summary>Why does the value report take 24 hours?</summary>
+          <div class="faq-body"><p>Because it's prepared by hand from actual local comps, not auto-generated. You get a number someone stands behind, plus a chance to ask follow-up questions.</p></div>
+        </details>
+        <details>
+          <summary>Will I get spammed with calls?</summary>
+          <div class="faq-body"><p>No. You'll get the thing you asked for, and we only text you if you check the box saying that's okay. One person runs this — there's no call center.</p></div>
+        </details>
+        <details>
+          <summary>What part of Indianapolis do you cover?</summary>
+          <div class="faq-body"><p>The whole metro: Marion County plus the surrounding suburbs — Greenwood, Carmel, Fishers, Avon, Plainfield, Brownsburg, Noblesville, Westfield, Zionsville, and more.</p></div>
+        </details>
+        <details>
+          <summary>I'm 12+ months out. Is this still for me?</summary>
+          <div class="faq-body"><p>Especially for you. The people who do best start learning 6–18 months before they buy or sell. Use the tools, read the roadmap, and reach out whenever you're ready — no timeline pressure.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ SELLER HUB ============ -->
+<main id="view-sell" class="view">
+  <section>
+    <div class="container">
+      <p class="eyebrow">Seller Roadmap</p>
+      <h1>How to sell a home in Indianapolis</h1>
+      <p class="lead" style="max-width:640px;margin:14px 0 36px">Eight steps from "thinking about it" to "check in hand." Open each step — no fluff, just what actually matters in this market.</p>
+      <div class="roadmap fade">
+
+        <details class="step" data-n="1">
+          <summary>Decide if it's the right time</summary>
+          <div class="step-body">
+            <p>There are two clocks: the market's and yours. Yours matters more. The strongest reasons to sell are life triggers — a new job, a growing family, downsizing, divorce, an inherited property — not trying to time a top.</p>
+            <ul>
+              <li><strong>Indy seasonality:</strong> spring (March–June) brings the most buyers and the best prices; late fall and winter are slower but less competitive for sellers who must move.</li>
+              <li><strong>Equity check:</strong> rough math — what similar homes sell for, minus what you owe, minus ~8% selling costs. If that number works for your next move, timing works.</li>
+              <li><strong>If you'd buy again in Indy</strong>, remember you're on both sides of the same market — a "hot" or "cold" market largely cancels out.</li>
+            </ul>
+            <button class="btn btn-ghost btn-sm soft-cta" data-capture="seller_cta" data-type="seller">Want a pro to walk you through this? Get matched with a vetted Indy agent</button>
+          </div>
+        </details>
+
+        <details class="step" data-n="2">
+          <summary>Find out what it's worth</summary>
+          <div class="step-body">
+            <p>Skip the instant algorithm guesses — they routinely miss by 5–10% in Indy's block-by-block market, which is tens of thousands of dollars. What you want is a number based on what comparable homes near you actually sold for in the last 90 days.</p>
+            <p class="mt">Our 60-second value check gets you a human-prepared report within 24 hours, built from real local comps. It's free, and it comes with a person you can ask questions.</p>
+            <a class="btn btn-sm soft-cta" href="#value">Get my free home value report →</a>
+          </div>
+        </details>
+
+        <details class="step" data-n="3">
+          <summary>Understand what selling costs</summary>
+          <div class="step-body">
+            <p>Most sellers are surprised that roughly 7–9% of the sale price never reaches them. The big pieces:</p>
+            <ul>
+              <li><strong>Agent commission</strong> (commonly ~6% total, negotiable, split between both sides' agents)</li>
+              <li><strong>Seller closing costs</strong> (~1–2%: title work, transfer fees, prorated property taxes — Indiana sellers also commonly pay the buyer's title insurance policy)</li>
+              <li><strong>Repairs and concessions</strong> negotiated after inspection</li>
+              <li><strong>Your mortgage payoff</strong>, including any second loan or HELOC</li>
+            </ul>
+            <p>Run your actual numbers — it takes 30 seconds:</p>
+            <a class="btn btn-sm soft-cta" href="#tools" data-tool="proceeds">Net Proceeds Calculator →</a>
+          </div>
+        </details>
+
+        <details class="step" data-n="4">
+          <summary>Prep the house — what's worth fixing (and what isn't)</summary>
+          <div class="step-body">
+            <p>The goal isn't a perfect house; it's removing the reasons a buyer would walk or lowball. In Indy housing stock specifically, inspectors and buyers zero in on:</p>
+            <ul>
+              <li><strong>Foundation & crawl space:</strong> standing water, musty smell, or cracked block kills deals here. A working sump pump with a clean pit is cheap insurance.</li>
+              <li><strong>Roof age:</strong> many Indy homes have 20+ year shingles. If yours is near end-of-life, get a quote — pricing it in upfront beats a panicked negotiation later.</li>
+              <li><strong>Worth doing:</strong> deep clean, fresh neutral paint, light fixtures, mulch and edged beds, fixing the small stuff on the inspection-report short list.</li>
+              <li><strong>Usually NOT worth it:</strong> full kitchen/bath remodels right before selling — you'll recover maybe 60–70 cents on the dollar. Sell the project at the right price instead.</li>
+            </ul>
+            <button class="btn btn-ghost btn-sm soft-cta" data-capture="seller_cta" data-type="seller">Not sure what your house needs? Ask a vetted local agent</button>
+          </div>
+        </details>
+
+        <details class="step" data-n="5">
+          <summary>Pick the right agent</summary>
+          <div class="step-body">
+            <p>Interview at least two. The right agent for a $250K ranch in Beech Grove is not automatically the right one for a $600K home in Carmel. Ask each:</p>
+            <ul>
+              <li>How many homes did you sell in MY area in the last 12 months?</li>
+              <li>What's your list-to-sale price ratio, and average days on market?</li>
+              <li>What exactly is your marketing plan beyond putting it on the MLS?</li>
+              <li>Walk me through your last deal that almost fell apart. What did you do?</li>
+            </ul>
+            <p>Beware the agent who "buys the listing" by quoting the highest price — see step 6.</p>
+            <button class="btn btn-sm soft-cta" data-capture="seller_cta" data-type="seller">Get matched with a vetted Indy listing agent</button>
+          </div>
+        </details>
+
+        <details class="step" data-n="6">
+          <summary>Pricing strategy — why overpricing costs you money</summary>
+          <div class="step-body">
+            <p>Your home gets the most attention in its first 10–14 days on market. Price it right and you catch that wave — sometimes with multiple offers. Price it 5% high "to leave room to negotiate" and the data is brutal:</p>
+            <ul>
+              <li>Buyers searching in the correct price band never see your listing.</li>
+              <li>The listing sits, then "days on market" itself becomes the red flag.</li>
+              <li>Price cuts signal weakness — overpriced homes usually sell for LESS than they would have at an honest price, after more months of mortgage payments.</li>
+            </ul>
+            <p>The market sets the price. Your job (and your agent's) is to read it honestly.</p>
+            <button class="btn btn-ghost btn-sm soft-cta" data-capture="seller_cta" data-type="seller">Talk pricing with a vetted local agent</button>
+          </div>
+        </details>
+
+        <details class="step" data-n="7">
+          <summary>Offers, inspection, appraisal — what can go wrong</summary>
+          <div class="step-body">
+            <p>An accepted offer is the start of the deal, not the end. Three gates between you and closing:</p>
+            <ul>
+              <li><strong>Inspection (days 1–10):</strong> the buyer's inspector WILL find things. Expect a repair request; negotiate the big stuff (roof, HVAC, electrical, water), hold the line on cosmetics. Credits often beat doing repairs yourself.</li>
+              <li><strong>Appraisal:</strong> if the buyer's lender's appraisal comes in under the contract price, you renegotiate, the buyer brings cash, or you meet in the middle. Your agent's comps package to the appraiser matters.</li>
+              <li><strong>Buyer financing:</strong> deals die when buyers finance a truck or change jobs mid-process. A strong pre-approval (and a good listing agent who vets it) is your defense.</li>
+            </ul>
+            <p>Roughly 30–45 days from accepted offer to closing is normal in Indiana.</p>
+          </div>
+        </details>
+
+        <details class="step" data-n="8">
+          <summary>Closing day — what to bring, when you get paid</summary>
+          <div class="step-body">
+            <p>In Indiana, closings typically happen at a title company. Sellers often sign a day or two early — you may not even attend the buyer's closing.</p>
+            <ul>
+              <li><strong>Bring:</strong> government photo ID, all house keys/garage remotes/mailbox keys, and your bank info for the wire.</li>
+              <li><strong>Before you sign:</strong> review the settlement statement line by line — commission, payoff, prorated taxes (Indiana pays property taxes in arrears, so you'll credit the buyer for taxes accrued).</li>
+              <li><strong>Getting paid:</strong> funds disburse after the deed records — usually same day or next business day, by wire.</li>
+              <li>Cancel your homeowner's insurance only AFTER recording is confirmed. Then keep your settlement statement for tax season.</li>
+            </ul>
+            <button class="btn btn-sm soft-cta" data-capture="seller_cta" data-type="seller">Ready to start? Get matched with a vetted Indy agent</button>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ BUYER HUB ============ -->
+<main id="view-buy" class="view">
+  <section>
+    <div class="container">
+      <p class="eyebrow">Buyer Roadmap</p>
+      <h1>How to buy a home in Indianapolis</h1>
+      <p class="lead" style="max-width:640px;margin:14px 0 36px">Eight steps from "someday" to keys in hand. Open each step — written for first-timers, useful for everyone.</p>
+      <div class="roadmap fade">
+
+        <details class="step" data-n="1">
+          <summary>Check if you're actually ready</summary>
+          <div class="step-body">
+            <p>"Ready" isn't a feeling — it's five concrete things: stable income (2+ years in the same line of work), a credit score a lender can work with (580s is possible, 670+ gets real rates), cash for a down payment AND closing costs, monthly debts under control, and plans to stay put 3+ years (so buying beats renting after transaction costs).</p>
+            <p class="mt">Our 60-second quiz scores you on all five and tells you exactly what to fix if you're not there yet.</p>
+            <a class="btn btn-sm soft-cta" href="#tools" data-tool="quiz">Take the readiness quiz →</a>
+          </div>
+        </details>
+
+        <details class="step" data-n="2">
+          <summary>Figure out what you can afford</summary>
+          <div class="step-body">
+            <p>What the bank will lend you and what you should spend are different numbers. Lenders look at two ratios: your housing payment vs. gross income (target ≤31%) and ALL debts vs. gross income (≤43%). The lower of the two wins.</p>
+            <p class="mt">A useful Indy reality check: the metro's median home price is still well below the national average — a solid first home here often costs less than rent on a nice two-bedroom apartment downtown.</p>
+            <a class="btn btn-sm soft-cta" href="#tools" data-tool="afford">Run the affordability calculator →</a>
+          </div>
+        </details>
+
+        <details class="step" data-n="3">
+          <summary>Get pre-approved (before you look at houses)</summary>
+          <div class="step-body">
+            <p>In this market, sellers won't take an offer seriously without a pre-approval letter. Get it BEFORE falling in love with a house. Lenders will check: credit, two years of employment/income (W-2s, pay stubs, tax returns if self-employed), bank statements, and your debts.</p>
+            <ul>
+              <li><strong>Shop 2–3 lenders</strong> — rate quotes within a 14–45 day window count as one credit inquiry. A 0.25% rate difference is real money over 30 years.</li>
+              <li><strong>Indiana first-time buyer help (verify current details before applying):</strong> IHCDA's <strong>First Place</strong> program offers down payment assistance, and Indiana's <strong>Mortgage Credit Certificate</strong> can give you a federal tax credit for part of your mortgage interest. Income and price limits apply — ask your lender if you qualify.</li>
+              <li>Pre-approval ≠ pre-qualification. Pre-approval means documents verified; that's the letter that wins houses.</li>
+            </ul>
+            <button class="btn btn-ghost btn-sm soft-cta" data-capture="buyer_cta" data-type="buyer">Want a lender recommendation? Get connected</button>
+          </div>
+        </details>
+
+        <details class="step" data-n="4">
+          <summary>Build your wish list — needs vs. wants</summary>
+          <div class="step-body">
+            <p>Write two columns before you tour anything. <strong>Needs</strong> are dealbreakers: bedroom count, commute ceiling, school district if that matters to you, one-story if stairs are a problem. <strong>Wants</strong> are tiebreakers: garage size, finished basement, big yard, updated kitchen.</p>
+            <ul>
+              <li>You can change almost everything about a house except its location, lot, and floor plan footprint. Weight those heaviest.</li>
+              <li>Decide your commute tolerance with a real test drive at rush hour — Indy traffic is gentle by big-city standards, but 465 at 5pm is still 465 at 5pm.</li>
+              <li>Expect to compromise on ~20% of the list. Knowing in advance WHICH 20% keeps you from panic-deciding in a bidding situation.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="step" data-n="5">
+          <summary>Tour and evaluate — red flags in Indy housing stock</summary>
+          <div class="step-body">
+            <p>Indianapolis has beautiful older housing — and older housing has patterns. While touring, look past the staging at:</p>
+            <ul>
+              <li><strong>Water in the basement/crawl space:</strong> sniff for must, look for white mineral lines on block walls, check the sump pit. Water management is THE Indy issue.</li>
+              <li><strong>Foundation:</strong> stair-step cracks in brick/block, doors that don't latch, bouncy floors.</li>
+              <li><strong>Old wiring:</strong> pre-1950s homes may have knob-and-tube or 60-amp service — insurable and fixable, but budget for it.</li>
+              <li><strong>Roof and gutters:</strong> curling shingles, moss, gutters dumping water at the foundation.</li>
+              <li><strong>Radon:</strong> common in central Indiana; a mitigation system is a routine ~$1,500 fix, but test during inspection.</li>
+            </ul>
+            <p>None of these are automatic walk-aways — they're negotiation facts. That's what step 6 is for.</p>
+          </div>
+        </details>
+
+        <details class="step" data-n="6">
+          <summary>Make a winning offer</summary>
+          <div class="step-body">
+            <p>A winning offer is more than the biggest number. The levers, in plain English:</p>
+            <ul>
+              <li><strong>Price:</strong> guided by what comparable homes ACTUALLY sold for — your agent pulls these. List price is marketing, not value.</li>
+              <li><strong>Earnest money:</strong> a good-faith deposit (commonly ~1% in Indy) held in escrow and credited back to you at closing. Bigger = more serious.</li>
+              <li><strong>Contingencies:</strong> your escape hatches — inspection, financing, appraisal. Waiving them makes your offer stronger and you more exposed. A good agent helps you choose which risks are sane.</li>
+              <li><strong>Closing date & possession:</strong> matching the seller's timing can beat a higher price from a rigid buyer.</li>
+            </ul>
+            <button class="btn btn-sm soft-cta" data-capture="buyer_cta" data-type="buyer">Get matched with an agent who wins offers</button>
+          </div>
+        </details>
+
+        <details class="step" data-n="7">
+          <summary>Inspection to closing — the 30–45 day stretch</summary>
+          <div class="step-body">
+            <p>Offer accepted! Now the clock starts. Typical Indiana timeline:</p>
+            <ul>
+              <li><strong>Days 1–10:</strong> inspection (~$300–500, worth every penny). Negotiate repairs or credits on the big stuff.</li>
+              <li><strong>Weeks 2–4:</strong> lender orders the appraisal; title company searches the title; you send the lender documents FAST every time they ask.</li>
+              <li><strong>Final week:</strong> clear-to-close from the lender, final walkthrough (verify repairs, house empty, nothing broken), review your Closing Disclosure — by law you get it 3 days before signing.</li>
+              <li><strong>Do NOT</strong> open credit cards, finance furniture or a car, change jobs, or move money around unexplained. Lenders re-check everything days before closing. Deals die this way.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="step" data-n="8">
+          <summary>Move in — the boring stuff that saves you money</summary>
+          <div class="step-body">
+            <p>Congratulations. Three things people forget:</p>
+            <ul>
+              <li><strong>File your property tax deductions.</strong> Indiana's homestead deduction substantially cuts the taxable value of your primary residence — file with your county auditor after closing (often handled at closing, but VERIFY it was). Also ask about the supplemental deduction and mortgage-related savings.</li>
+              <li><strong>Utilities:</strong> set up electric (AES Indiana in most of Marion Co.), gas (Citizens Energy/CenterPoint depending on area), water, trash, internet — a week before move-in day.</li>
+              <li><strong>Change the locks, replace furnace filters, find your water shutoff and breaker box</strong> on day one, not during the first emergency.</li>
+            </ul>
+            <button class="btn btn-ghost btn-sm soft-cta" data-capture="buyer_cta" data-type="buyer">Ready to start looking? Get matched with a vetted Indy agent</button>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ HOME VALUE CHECK ============ -->
+<main id="view-value" class="view">
+  <section>
+    <div class="container" style="max-width:560px">
+      <div class="center">
+        <p class="eyebrow">60-Second Home Value Check</p>
+        <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">What's your Indianapolis home worth?</h1>
+        <p class="mt mb">Answer five quick questions. A real person prepares your report from actual local comps — in your inbox within 24 hours. Free, no obligation.</p>
+      </div>
+      <div class="card" id="vc-card">
+        <div class="dots" id="vc-dots"></div>
+        <form id="vc-form" novalidate>
+
+          <div class="vc-step" data-step="0">
+            <div class="field"><label for="vc-address">Street address</label>
+              <input type="text" id="vc-address" autocomplete="street-address" placeholder="1234 N Example St"></div>
+            <div class="field"><label for="vc-zip">ZIP code</label>
+              <input type="text" id="vc-zip" inputmode="numeric" autocomplete="postal-code" placeholder="46220" maxlength="5"></div>
+          </div>
+
+          <div class="vc-step hidden" data-step="1">
+            <div class="grid grid-2">
+              <div class="field"><label for="vc-beds">Bedrooms</label>
+                <select id="vc-beds"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+              <div class="field"><label for="vc-baths">Bathrooms</label>
+                <select id="vc-baths"><option value="">Select</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3+</option></select></div>
+            </div>
+            <div class="field"><label for="vc-sqft">Approximate square footage</label>
+              <input type="number" id="vc-sqft" inputmode="numeric" placeholder="1600"><div class="hint">A rough guess is fine.</div></div>
+          </div>
+
+          <div class="vc-step hidden" data-step="2">
+            <label>How would you describe the condition?</label>
+            <div class="radio-list" id="vc-condition">
+              <label class="radio-card"><input type="radio" name="vc-cond" value="Needs work">Needs work</label>
+              <label class="radio-card"><input type="radio" name="vc-cond" value="Average">Average — livable, some dated areas</label>
+              <label class="radio-card"><input type="radio" name="vc-cond" value="Updated">Updated — modernized in recent years</label>
+              <label class="radio-card"><input type="radio" name="vc-cond" value="Fully renovated">Fully renovated</label>
+            </div>
+          </div>
+
+          <div class="vc-step hidden" data-step="3">
+            <label>Why are you checking?</label>
+            <div class="radio-list">
+              <label class="radio-card"><input type="radio" name="vc-why" value="curious" data-timeline="curious">Just curious</label>
+              <label class="radio-card"><input type="radio" name="vc-why" value="sell_6_12" data-timeline="6mo">Thinking of selling in 6–12 months</label>
+              <label class="radio-card"><input type="radio" name="vc-why" value="sell_now" data-timeline="now">Selling within 6 months</label>
+              <label class="radio-card"><input type="radio" name="vc-why" value="refi" data-timeline="curious">Refinancing</label>
+            </div>
+          </div>
+
+          <div class="vc-step hidden" data-step="4">
+            <div class="field"><label for="vc-name">Your name</label>
+              <input type="text" id="vc-name" autocomplete="name"></div>
+            <div class="field"><label for="vc-phone">Phone</label>
+              <input type="tel" id="vc-phone" autocomplete="tel" placeholder="(317) 555-0123"></div>
+            <div class="field"><label for="vc-email">Email — where we send the report</label>
+              <input type="email" id="vc-email" autocomplete="email"></div>
+            <label class="check"><input type="checkbox" id="vc-consent">It's okay to text me about my request.</label>
+          </div>
+
+          <p class="form-err" id="vc-err">Please complete this step to continue.</p>
+          <div style="display:flex;gap:10px;margin-top:22px">
+            <button type="button" class="btn btn-ghost hidden" id="vc-back">Back</button>
+            <button type="button" class="btn" id="vc-next" style="flex:1">Next</button>
+          </div>
+        </form>
+      </div>
+      <div class="card hidden center" id="vc-done">
+        <div class="success-icon">✓</div>
+        <h3>You're all set.</h3>
+        <p class="mt">Your custom value report will be in your inbox within 24 hours — prepared by a real person from real local comps, not an algorithm. Keep an eye out for a text if you said that's okay.</p>
+        <a href="#sell" class="btn btn-ghost mt">Read the seller roadmap while you wait →</a>
+      </div>
+      <p class="fine center">Informational estimate prepared from comparable sales — not an appraisal. Free, no obligation.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ TOOLS ============ -->
+<main id="view-tools" class="view">
+  <section>
+    <div class="container">
+      <p class="eyebrow">Free Tools</p>
+      <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">Run your numbers</h1>
+      <p class="lead" style="margin:12px 0 36px">Instant results, right on this page. No email required to see your numbers.</p>
+
+      <!-- Net Proceeds -->
+      <div class="card mb fade" id="tool-proceeds">
+        <h2>Net Proceeds Calculator</h2>
+        <p class="mb">Selling: what do you actually walk away with?</p>
+        <div class="grid grid-2">
+          <div class="field"><label for="np-price">Expected sale price ($)</label><input type="number" id="np-price" inputmode="numeric" placeholder="300000"></div>
+          <div class="field"><label for="np-payoff">Mortgage payoff ($)</label><input type="number" id="np-payoff" inputmode="numeric" placeholder="180000"></div>
+          <div class="field"><label for="np-comm">Agent commission (%)</label><input type="number" id="np-comm" step="0.1" value="6"></div>
+          <div class="field"><label for="np-closing">Seller closing costs (%)</label><input type="number" id="np-closing" step="0.1" value="1.5"></div>
+          <div class="field"><label for="np-repairs">Repairs / concessions ($)</label><input type="number" id="np-repairs" inputmode="numeric" value="0"></div>
+        </div>
+        <button class="btn" id="np-calc">Calculate my proceeds</button>
+        <div class="result-box" id="np-result">
+          <span style="color:var(--text-lo);font-size:.85rem">Estimated net proceeds</span>
+          <div class="result-big" id="np-net">$0</div>
+          <div class="bar" id="np-bar"></div>
+          <div class="bar-legend" id="np-legend"></div>
+          <div class="capture-after">
+            <label for="np-email">Email me my results + the full seller guide (optional)</label>
+            <div class="row">
+              <input type="email" id="np-email" placeholder="you@email.com">
+              <button class="btn btn-sm" id="np-send">Send it</button>
+            </div>
+            <p class="hint hidden" id="np-sent" style="color:var(--ok)">Got it — your results and guide are on the way.</p>
+          </div>
+          <p class="fine">Estimates for educational purposes only — not an appraisal, loan offer, or commitment. Indiana sellers also commonly pay the buyer's title insurance policy; ask your agent for an exact net sheet.</p>
+        </div>
+      </div>
+
+      <!-- Affordability -->
+      <div class="card mb fade" id="tool-afford">
+        <h2>Affordability Calculator</h2>
+        <p class="mb">Buying: what price range actually fits your budget?</p>
+        <div class="grid grid-2">
+          <div class="field"><label for="af-income">Gross monthly income ($)</label><input type="number" id="af-income" inputmode="numeric" placeholder="6000"></div>
+          <div class="field"><label for="af-debts">Monthly debt payments ($)</label><input type="number" id="af-debts" inputmode="numeric" placeholder="400"><div class="hint">Car, student loans, credit card minimums.</div></div>
+          <div class="field"><label for="af-down">Down payment ($)</label><input type="number" id="af-down" inputmode="numeric" placeholder="15000"></div>
+          <div class="field"><label for="af-rate">Interest rate (%)</label><input type="number" id="af-rate" step="0.01" value="6.5"><div class="hint">Check today's rates — this changes weekly.</div></div>
+          <div class="field"><label for="af-term">Loan term (years)</label><input type="number" id="af-term" value="30"></div>
+          <div class="field"><label for="af-tax">Property tax (%/yr)</label><input type="number" id="af-tax" step="0.1" value="1.0"><div class="hint">~1.0% is typical for Marion County.</div></div>
+          <div class="field"><label for="af-ins">Home insurance ($/mo)</label><input type="number" id="af-ins" value="120"></div>
+          <div class="field"><label for="af-hoa">HOA ($/mo)</label><input type="number" id="af-hoa" value="0"></div>
+        </div>
+        <button class="btn" id="af-calc">Show my price range</button>
+        <div class="result-box" id="af-result">
+          <span style="color:var(--text-lo);font-size:.85rem">Your realistic price range</span>
+          <div class="result-big" id="af-range">$0</div>
+          <p id="af-detail" class="mt"></p>
+          <div class="capture-after">
+            <label for="af-email">Email me my results + the first-time buyer guide (optional)</label>
+            <div class="row">
+              <input type="email" id="af-email" placeholder="you@email.com">
+              <button class="btn btn-sm" id="af-send">Send it</button>
+            </div>
+            <p class="hint hidden" id="af-sent" style="color:var(--ok)">Got it — your results and guide are on the way.</p>
+          </div>
+          <p class="fine">Estimates for educational purposes only — not an appraisal, loan offer, or commitment. A lender pre-approval is the real number.</p>
+        </div>
+      </div>
+
+      <!-- Readiness quiz -->
+      <div class="card fade" id="tool-quiz">
+        <h2>Buyer Readiness Quiz</h2>
+        <p class="mb">Eight questions, about 60 seconds. Honest answers get honest results.</p>
+        <div id="quiz-root">
+          <button class="btn" id="quiz-start">Start the quiz</button>
+        </div>
+        <p class="fine">Estimates for educational purposes only — not an appraisal, loan offer, or commitment.</p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ============ ADMIN ============ -->
+<main id="view-admin" class="view">
+  <section>
+    <div class="container" id="admin-root"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Indy Home Compass is operated by Mike N., a licensed Indiana real estate referral professional affiliated with Carpenter Realtors. We do not list properties or provide brokerage services; we provide education and connect consumers with licensed agents.</p>
+    <p>Calculator results and value reports are informational estimates for educational purposes only — not an appraisal, loan offer, or commitment.</p>
+    <details>
+      <summary>Privacy note</summary>
+      <p style="margin-top:8px">We collect only what you give us — name, contact info, and property details — solely to prepare what you asked for and, if you request it, to connect you with one vetted local agent. Your information is never sold. We only text you if you check the consent box. To have your data deleted, email us and it's gone.</p>
+    </details>
+    <p>Contact: <a href="mailto:mnance9111@gmail.com">mnance9111@gmail.com</a> · Indianapolis, IN</p>
+    <p><a href="#admin" class="admin-link">Admin</a></p>
+  </div>
+</footer>
+
+<!-- chat -->
+<button class="chat-fab" id="chat-fab" aria-label="Ask the Guide — chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="14.5,9.5 11,11 9.5,14.5 13,13" fill="currentColor" stroke="none"/></svg>
+  Ask the Guide
+</button>
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="Ask the Guide chat">
+  <div class="chat-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="14.5,9.5 11,11 9.5,14.5 13,13" fill="#C9A45C" stroke="none"/></svg>
+    <div><b>The Guide</b><div class="sub">Indy real estate questions, answered plainly</div></div>
+    <button class="chat-close" id="chat-close" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="chat-quick" id="chat-quick"></div>
+  <div class="chat-foot">
+    <input type="text" id="chat-input" placeholder="Type your question…" aria-label="Your message">
+    <button class="btn" id="chat-send">Send</button>
+  </div>
+</div>
+
+<!-- contact capture modal -->
+<div class="modal" id="contact-modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="cm-title">Get matched with a vetted Indy agent</h3>
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    </div>
+    <p class="mb" style="font-size:.9rem">Tell us how to reach you. One vetted local agent, matched to your situation — no call centers, no spam.</p>
+    <form id="cm-form" novalidate>
+      <div class="field"><label for="cm-name">Name</label><input type="text" id="cm-name" autocomplete="name"></div>
+      <div class="field"><label for="cm-phone">Phone</label><input type="tel" id="cm-phone" autocomplete="tel"></div>
+      <div class="field"><label for="cm-email">Email</label><input type="email" id="cm-email" autocomplete="email"></div>
+      <div class="field"><label for="cm-timeline">Your timeline</label>
+        <select id="cm-timeline">
+          <option value="curious">Just exploring</option>
+          <option value="12mo">12+ months out</option>
+          <option value="6mo">6–12 months</option>
+          <option value="now">Within 6 months</option>
+        </select></div>
+      <label class="check mb"><input type="checkbox" id="cm-consent">It's okay to text me about my request.</label>
+      <p class="form-err" id="cm-err">Please add your name and a phone or email so we can reach you.</p>
+      <button type="submit" class="btn btn-block">Connect me</button>
+    </form>
+    <div class="hidden center" id="cm-done">
+      <div class="success-icon">✓</div>
+      <h3>Got it — talk soon.</h3>
+      <p class="mt">Mike will reach out personally, usually within the hour during the day. No pressure, just a conversation.</p>
+      <button class="btn btn-ghost mt" data-close-modal>Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- handoff checklist modal -->
+<div class="modal" id="handoff-modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Handoff checklist</h3>
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    </div>
+    <p class="mb" style="font-size:.9rem">All three required before this lead moves to Handed Off. This protects the referral commission.</p>
+    <label class="check mb"><input type="checkbox" id="ho-1">Referral agreement signed with Carpenter</label>
+    <label class="check mb"><input type="checkbox" id="ho-2">Agent introduced by text/email</label>
+    <label class="check mb"><input type="checkbox" id="ho-3">Follow-up date set</label>
+    <div class="field"><label for="ho-date">Follow-up date</label><input type="date" id="ho-date"></div>
+    <p class="form-err" id="ho-err">Check all three boxes to complete the handoff.</p>
+    <button class="btn btn-block" id="ho-confirm">Complete handoff</button>
+  </div>
+</div>
+
+<!-- lead detail modal -->
+<div class="modal" id="lead-modal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="lead-modal-box"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= helpers ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt$ = n => '$' + Math.round(n).toLocaleString('en-US');
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() :
+  'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  }));
+const digits = s => String(s || '').replace(/\D/g, '');
+const validEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || '').trim());
+const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+
+/* ================= safe storage ================= */
+const mem = {};
+let persistent = true;
+const store = {
+  get(k, fb) {
+    try {
+      const v = localStorage.getItem(k);
+      if (v != null) return JSON.parse(v);
+    } catch (e) { persistent = false; }
+    return (k in mem) ? mem[k] : fb;
+  },
+  set(k, v) {
+    mem[k] = v;
+    try { localStorage.setItem(k, JSON.stringify(v)); }
+    catch (e) { persistent = false; }
+  }
+};
+if (!store.get('ihc_meta')) store.set('ihc_meta', { schemaVersion: 1, createdAt: new Date().toISOString() });
+
+const getSettings = () => store.get('ihc_settings', {});
+const setSettings = s => store.set('ihc_settings', s);
+const getLeads = () => store.get('ihc_leads', []);
+const setLeads = l => store.set('ihc_leads', l);
+
+const SOURCE_LABEL = {
+  valuation: 'Home Value Check', seller_cta: 'Seller roadmap', buyer_cta: 'Buyer roadmap',
+  quiz: 'Readiness Quiz', affordability: 'Affordability Calculator',
+  proceeds: 'Net Proceeds Calculator', chat: 'Ask the Guide chat', contact: 'Contact form'
+};
+const STAGES = ['new','contacted','nurturing','handed_off','closed','dead'];
+const STAGE_LABEL = { new:'New', contacted:'Contacted', nurturing:'Nurturing', handed_off:'Handed Off', closed:'Closed', dead:'Dead' };
+
+/* ================= lead engine ================= */
+function computeScore(l) {
+  let s = 0; const br = [];
+  const tl = l.timeline;
+  if (tl === 'now') { s += 40; br.push('Timeline: within 6 months (+40)'); }
+  else if (tl === '6mo') { s += 25; br.push('Timeline: 6–12 months (+25)'); }
+  else { s += 5; br.push('Timeline: 12+ months / just curious (+5)'); }
+  if (digits(l.phone).length >= 7) { s += 15; br.push('Phone number provided (+15)'); }
+  if (l.type === 'seller' && l.address && l.details && l.details.condition) { s += 15; br.push('Seller: condition + address given (+15)'); }
+  if (l.type === 'buyer' && l.preApproved === true) { s += 20; br.push('Buyer: pre-approved (+20)'); }
+  if (l.details && l.details.quizTier === 'Ready') { s += 15; br.push("Buyer: quiz 'Ready' tier (+15)"); }
+  if (l.details && (l.details.chatMessages || 0) >= 3) { s += 10; br.push('Engaged AI chat, 3+ messages (+10)'); }
+  if (l.details && (l.details.toolsUsed || []).length >= 2) { s += 10; br.push('Used 2+ tools on the site (+10)'); }
+  s = Math.min(100, s);
+  return { score: s, tier: s >= 70 ? 'hot' : s >= 40 ? 'warm' : 'cold', breakdown: br };
+}
+const TL_RANK = { now: 3, '6mo': 2, '12mo': 1, curious: 0 };
+
+function saveLead(data) {
+  const leads = getLeads();
+  const email = String(data.email || '').trim().toLowerCase();
+  const phone = digits(data.phone);
+  let lead = leads.find(l =>
+    (email && String(l.email || '').trim().toLowerCase() === email) ||
+    (phone && digits(l.phone) === phone));
+  const now = new Date().toISOString();
+
+  if (lead) {
+    /* merge into existing */
+    lead.details = lead.details || {};
+    const tools = new Set(lead.details.toolsUsed || [lead.source]);
+    tools.add(data.source);
+    lead.details.toolsUsed = Array.from(tools);
+    Object.keys(data.details || {}).forEach(k => { lead.details[k] = data.details[k]; });
+    if (!lead.name && data.name) lead.name = data.name;
+    if (!lead.phone && data.phone) lead.phone = data.phone;
+    if (!lead.email && data.email) lead.email = data.email;
+    if (!lead.address && data.address) lead.address = data.address;
+    if (!lead.zip && data.zip) lead.zip = data.zip;
+    if (lead.type === 'unknown' && data.type) lead.type = data.type;
+    if ((TL_RANK[data.timeline] || 0) > (TL_RANK[lead.timeline] || 0)) lead.timeline = data.timeline;
+    if (data.preApproved != null) lead.preApproved = data.preApproved;
+    if (data.consent) lead.consent = true;
+    lead.updatedAt = now;
+    lead.notes.push({ at: now, text: 'Also used: ' + (SOURCE_LABEL[data.source] || data.source) });
+  } else {
+    lead = {
+      id: uuid(), createdAt: now, updatedAt: now,
+      source: data.source, type: data.type || 'unknown',
+      name: data.name || '', phone: data.phone || '', email: data.email || '',
+      address: data.address || '', zip: data.zip || '',
+      details: Object.assign({ toolsUsed: [data.source] }, data.details || {}),
+      timeline: data.timeline || 'curious',
+      preApproved: data.preApproved != null ? data.preApproved : null,
+      consent: !!data.consent,
+      stage: 'new', nextTouch: null, contactedAt: null,
+      notes: [], synced: false
+    };
+    leads.push(lead);
+  }
+  const sc = computeScore(lead);
+  lead.score = sc.score; lead.tier = sc.tier; lead.scoreBreakdown = sc.breakdown;
+  setLeads(leads);
+  relayLead(lead);
+  return lead;
+}
+
+function relayLead(lead) {
+  const ep = String(getSettings().formspree || '').trim();
+  const finish = ok => {
+    const leads = getLeads();
+    const l = leads.find(x => x.id === lead.id);
+    if (l) { l.synced = ok; setLeads(leads); }
+    if (location.hash === '#admin') Admin.render();
+  };
+  if (!ep) { finish(false); return; }
+  const payload = {
+    _subject: 'New ' + lead.tier.toUpperCase() + ' lead — ' + (SOURCE_LABEL[lead.source] || lead.source),
+    name: lead.name, phone: lead.phone, email: lead.email,
+    type: lead.type, source: lead.source, timeline: lead.timeline,
+    score: lead.score, tier: lead.tier,
+    address: lead.address, zip: lead.zip,
+    textingConsent: lead.consent ? 'yes' : 'no',
+    details: JSON.stringify(lead.details)
+  };
+  fetch(ep, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(r => finish(r.ok)).catch(() => finish(false));
+}
+
+/* ================= routing & motion ================= */
+const VIEWS = ['home','sell','buy','value','tools','admin'];
+function route() {
+  let h = (location.hash || '#home').slice(1).split('?')[0];
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#view-' + v).classList.toggle('active', v === h));
+  window.scrollTo(0, 0);
+  if (h === 'admin') Admin.render();
+  requestAnimationFrame(observeFades);
+}
+window.addEventListener('hashchange', route);
+
+let fadeObs = null;
+function observeFades() {
+  if (!('IntersectionObserver' in window)) { $$('.fade').forEach(el => el.classList.add('in')); return; }
+  if (!fadeObs) fadeObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); fadeObs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  $$('.view.active .fade:not(.in)').forEach(el => fadeObs.observe(el));
+}
+
+/* tool deep links: #tools then scroll to the card */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-tool]');
+  if (!a) return;
+  e.preventDefault();
+  const id = 'tool-' + (a.dataset.tool === 'afford' ? 'afford' : a.dataset.tool);
+  location.hash = '#tools';
+  setTimeout(() => { const el = $('#' + id); if (el) el.scrollIntoView({ block: 'start' }); }, 60);
+});
+
+/* radio-card selected styling */
+document.addEventListener('change', e => {
+  if (e.target.matches('.radio-card input')) {
+    $$('input[name="' + e.target.name + '"]').forEach(i => i.closest('.radio-card').classList.toggle('sel', i.checked));
+  }
+});
+
+/* modals */
+function openModal(id) { $('#' + id).classList.add('open'); }
+function closeModal(el) { el.closest('.modal').classList.remove('open'); }
+document.addEventListener('click', e => {
+  if (e.target.matches('[data-close-modal]')) closeModal(e.target);
+  if (e.target.classList.contains('modal')) e.target.classList.remove('open');
+});
+
+/* ================= Home Value Check wizard ================= */
+const VC = { step: 0, total: 5 };
+function vcDots() {
+  $('#vc-dots').innerHTML = Array.from({ length: VC.total }, (_, i) =>
+    '<span class="' + (i <= VC.step ? 'on' : '') + '"></span>').join('');
+}
+function vcShow() {
+  $$('.vc-step').forEach(s => s.classList.toggle('hidden', +s.dataset.step !== VC.step));
+  $('#vc-back').classList.toggle('hidden', VC.step === 0);
+  $('#vc-next').textContent = VC.step === VC.total - 1 ? 'Get my free report' : 'Next';
+  $('#vc-err').style.display = 'none';
+  vcDots();
+}
+function vcValid() {
+  const err = m => { const e = $('#vc-err'); e.textContent = m; e.style.display = 'block'; return false; };
+  switch (VC.step) {
+    case 0:
+      if (!$('#vc-address').value.trim()) return err('Please enter your street address.');
+      if (!/^\d{5}$/.test($('#vc-zip').value.trim())) return err('Please enter a 5-digit ZIP code.');
+      return true;
+    case 1:
+      if (!$('#vc-beds').value || !$('#vc-baths').value) return err('Please select bedrooms and bathrooms.');
+      return true;
+    case 2:
+      if (!$('input[name="vc-cond"]:checked')) return err('Please pick the closest condition.');
+      return true;
+    case 3:
+      if (!$('input[name="vc-why"]:checked')) return err('Please pick one — it helps us tailor the report.');
+      return true;
+    case 4:
+      if (!$('#vc-name').value.trim()) return err('Please add your name.');
+      if (!validEmail($('#vc-email').value)) return err('Please add a valid email — that’s where the report goes.');
+      return true;
+  }
+  return true;
+}
+$('#vc-next').addEventListener('click', () => {
+  if (!vcValid()) return;
+  if (VC.step < VC.total - 1) { VC.step++; vcShow(); return; }
+  const why = $('input[name="vc-why"]:checked');
+  saveLead({
+    source: 'valuation', type: 'seller',
+    name: $('#vc-name').value.trim(), phone: $('#vc-phone').value.trim(), email: $('#vc-email').value.trim(),
+    address: $('#vc-address').value.trim(), zip: $('#vc-zip').value.trim(),
+    timeline: why.dataset.timeline,
+    consent: $('#vc-consent').checked,
+    details: {
+      beds: $('#vc-beds').value, baths: $('#vc-baths').value, sqft: $('#vc-sqft').value,
+      condition: $('input[name="vc-cond"]:checked').value, reason: why.value
+    }
+  });
+  $('#vc-card').classList.add('hidden');
+  $('#vc-done').classList.remove('hidden');
+});
+$('#vc-back').addEventListener('click', () => { VC.step = Math.max(0, VC.step - 1); vcShow(); });
+vcShow();
+
+/* ================= contact capture modal ================= */
+const CM = { source: 'contact', type: 'unknown' };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-capture]');
+  if (!b) return;
+  CM.source = b.dataset.capture; CM.type = b.dataset.type || 'unknown';
+  $('#cm-form').classList.remove('hidden');
+  $('#cm-done').classList.add('hidden');
+  $('#cm-err').style.display = 'none';
+  openModal('contact-modal');
+});
+$('#cm-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#cm-name').value.trim(), phone = $('#cm-phone').value.trim(), email = $('#cm-email').value.trim();
+  if (!name || (!digits(phone) && !validEmail(email))) { $('#cm-err').style.display = 'block'; return; }
+  saveLead({
+    source: CM.source, type: CM.type, name, phone, email,
+    timeline: $('#cm-timeline').value, consent: $('#cm-consent').checked
+  });
+  $('#cm-form').classList.add('hidden');
+  $('#cm-done').classList.remove('hidden');
+});
+
+/* ================= Net Proceeds calculator ================= */
+let npLast = null;
+$('#np-calc').addEventListener('click', () => {
+  const price = +$('#np-price').value || 0, payoff = +$('#np-payoff').value || 0;
+  const commPct = +$('#np-comm').value || 0, closPct = +$('#np-closing').value || 0, repairs = +$('#np-repairs').value || 0;
+  if (price <= 0) { $('#np-price').focus(); return; }
+  const comm = price * commPct / 100, clos = price * closPct / 100;
+  const net = price - comm - clos - payoff - repairs;
+  npLast = { price, payoff, commPct, closPct, repairs, comm, clos, net };
+  $('#np-net').textContent = fmt$(net);
+  $('#np-net').style.color = net < 0 ? 'var(--hot)' : 'var(--brass)';
+  const segs = [
+    ['Your net', Math.max(net, 0), '#C9A45C'],
+    ['Mortgage payoff', payoff, '#3D4A66'],
+    ['Commission', comm, '#D96C4F'],
+    ['Closing costs', clos, '#D9A441'],
+    ['Repairs/concessions', repairs, '#5FB58B']
+  ].filter(s => s[1] > 0);
+  const sum = segs.reduce((a, s) => a + s[1], 0) || 1;
+  $('#np-bar').innerHTML = segs.map(s => '<div style="width:' + (s[1] / sum * 100) + '%;background:' + s[2] + '" title="' + esc(s[0]) + '"></div>').join('');
+  $('#np-legend').innerHTML = segs.map(s => '<span><i style="background:' + s[2] + '"></i>' + esc(s[0]) + ' ' + fmt$(s[1]) + '</span>').join('');
+  $('#np-result').style.display = 'block';
+});
+$('#np-send').addEventListener('click', () => {
+  const email = $('#np-email').value.trim();
+  if (!validEmail(email) || !npLast) { $('#np-email').focus(); return; }
+  saveLead({ source: 'proceeds', type: 'seller', email, timeline: 'curious', details: { proceeds: npLast } });
+  $('#np-sent').classList.remove('hidden');
+});
+
+/* ================= Affordability calculator ================= */
+function monthlyPI(principal, annualRatePct, years) {
+  const r = annualRatePct / 100 / 12, n = years * 12;
+  if (principal <= 0) return 0;
+  if (r === 0) return principal / n;
+  return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+}
+let afLast = null;
+$('#af-calc').addEventListener('click', () => {
+  const income = +$('#af-income').value || 0, debts = +$('#af-debts').value || 0, down = +$('#af-down').value || 0;
+  const rate = +$('#af-rate').value || 0, term = +$('#af-term').value || 30;
+  const taxPct = +$('#af-tax').value || 0, ins = +$('#af-ins').value || 0, hoa = +$('#af-hoa').value || 0;
+  if (income <= 0) { $('#af-income').focus(); return; }
+  const budget = Math.min(income * 0.31, income * 0.43 - debts);
+  const box = $('#af-result');
+  if (budget <= ins + hoa) {
+    $('#af-range').textContent = '—';
+    $('#af-detail').textContent = 'With those debts and income, lenders’ ratios don’t leave room for a housing payment yet. Paying down monthly debt is the fastest fix — the readiness quiz below maps it out.';
+    box.style.display = 'block';
+    afLast = null;
+    return;
+  }
+  /* binary search price so total payment ≈ budget */
+  let lo = down, hi = 5000000;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    const total = monthlyPI(mid - down, rate, term) + mid * taxPct / 100 / 12 + ins + hoa;
+    if (total > budget) hi = mid; else lo = mid;
+  }
+  const price = lo;
+  const conservative = price * 0.90, stretch = price * 1.05;
+  afLast = { income, debts, down, rate, term, taxPct, ins, hoa, budgetPayment: Math.round(budget), price: Math.round(price), conservative: Math.round(conservative), stretch: Math.round(stretch) };
+  $('#af-range').textContent = fmt$(conservative) + ' – ' + fmt$(stretch);
+  $('#af-detail').textContent = 'That assumes a total monthly payment around ' + fmt$(budget) +
+    ' (principal, interest, taxes, insurance' + (hoa ? ', HOA' : '') + ') at ' + rate + '% over ' + term +
+    ' years with ' + fmt$(down) + ' down. The low end is the comfortable number; the high end is a stretch.';
+  box.style.display = 'block';
+});
+$('#af-send').addEventListener('click', () => {
+  const email = $('#af-email').value.trim();
+  if (!validEmail(email) || !afLast) { $('#af-email').focus(); return; }
+  saveLead({ source: 'affordability', type: 'buyer', email, timeline: 'curious', details: { affordability: afLast } });
+  $('#af-sent').classList.remove('hidden');
+});
+
+/* ================= Buyer Readiness Quiz ================= */
+const QUIZ = [
+  { q: 'Where does your credit score land?', opts: [['740+ (excellent)', 13], ['670–739 (good)', 10], ['580–669 (fair)', 5], ['Below 580 / not sure', 2]] },
+  { q: 'Could you cover a 3% down payment plus ~3% closing costs in cash today?', opts: [['Yes, comfortably', 13], ['Close — within a few thousand', 8], ['Not yet', 2]] },
+  { q: 'How stable is your employment?', opts: [['2+ years steady in the same line of work', 12], ['1–2 years, or recent job change in same field', 7], ['New job / new field / irregular income', 2]] },
+  { q: 'How heavy are your monthly debt payments (car, loans, cards)?', opts: [['Low — under ~10% of my income', 12], ['Medium — manageable but real', 7], ['High — they eat a big share of my income', 2]] },
+  { q: 'When does your current rent/lease situation free you up?', opts: [['Within 6 months (or month-to-month)', 12], ['6–12 months', 8], ['12+ months', 3]] },
+  { q: 'Do you know your home-buying budget?', opts: [['Yes — I’ve run real numbers', 12], ['Rough idea', 7], ['No idea yet', 2]] },
+  { q: 'Are you pre-approved with a lender?', opts: [['Yes — I have a letter', 13], ['Started the process', 8], ['Not yet', 2]] },
+  { q: 'When do you want to be in a home?', opts: [['Within 6 months', 13], ['6–12 months', 8], ['12+ months / someday', 3]] }
+];
+const QZ = { i: 0, answers: [] };
+$('#quiz-start').addEventListener('click', () => { QZ.i = 0; QZ.answers = []; quizRender(); });
+function quizRender() {
+  const root = $('#quiz-root');
+  if (QZ.i >= QUIZ.length) { quizResult(root); return; }
+  const q = QUIZ[QZ.i];
+  root.innerHTML =
+    '<div class="dots">' + QUIZ.map((_, i) => '<span class="' + (i <= QZ.i ? 'on' : '') + '"></span>').join('') + '</div>' +
+    '<h3 class="mb">' + esc(q.q) + '</h3>' +
+    '<div class="radio-list">' + q.opts.map((o, i) =>
+      '<label class="radio-card"><input type="radio" name="qz" value="' + i + '">' + esc(o[0]) + '</label>').join('') + '</div>' +
+    '<div style="display:flex;gap:10px;margin-top:20px">' +
+    (QZ.i > 0 ? '<button type="button" class="btn btn-ghost" id="qz-back">Back</button>' : '') +
+    '<button type="button" class="btn" id="qz-next" style="flex:1">' + (QZ.i === QUIZ.length - 1 ? 'See my results' : 'Next') + '</button></div>';
+  if (QZ.answers[QZ.i] != null) {
+    const inp = root.querySelectorAll('input[name="qz"]')[QZ.answers[QZ.i]];
+    inp.checked = true; inp.closest('.radio-card').classList.add('sel');
+  }
+  $('#qz-next').addEventListener('click', () => {
+    const sel = root.querySelector('input[name="qz"]:checked');
+    if (!sel) return;
+    QZ.answers[QZ.i] = +sel.value; QZ.i++; quizRender();
+  });
+  const back = $('#qz-back');
+  if (back) back.addEventListener('click', () => { QZ.i--; quizRender(); });
+}
+function quizResult(root) {
+  const score = QZ.answers.reduce((a, v, i) => a + QUIZ[i].opts[v][1], 0);
+  const tier = score >= 75 ? 'Ready' : score >= 50 ? 'Almost' : 'Building';
+  const preApproved = QZ.answers[6] === 0;
+  const timeline = QZ.answers[7] === 0 ? 'now' : QZ.answers[7] === 1 ? '6mo' : '12mo';
+  const STEPS = {
+    Ready: ['Get pre-approved this week if you haven’t — shop 2–3 lenders, and ask about IHCDA First Place down-payment assistance.',
+      'Write your needs-vs-wants list before touring anything (step 4 of the buyer roadmap).',
+      'Get matched with an agent now — in a competitive market, the prepared buyer wins.'],
+    Almost: ['Pick your one weak spot from the questions above — usually savings or debt — and give it a 90-day push.',
+      'Talk to a lender anyway: a good one will tell you exactly what to fix and how many points/dollars away you are. It’s free.',
+      'Keep renting flexibly — month-to-month or a short renewal — so you can move when you’re ready.'],
+    Building: ['Build the down payment habit: automatic transfer every payday, even $100 — lenders love seasoned, steady savings.',
+      'Attack the credit score: on-time payments on everything, cards below 30% of their limits. Most people can move 50+ points in a year.',
+      'Stay put and learn: read the buyer roadmap now so that when your numbers are ready, YOU’re ready.']
+  };
+  const tierColor = tier === 'Ready' ? 'var(--ok)' : tier === 'Almost' ? 'var(--warn)' : 'var(--hot)';
+  root.innerHTML =
+    '<div class="result-box" style="display:block">' +
+    '<span style="color:var(--text-lo);font-size:.85rem">Your readiness score</span>' +
+    '<div class="result-big">' + score + '/100 · <span style="color:' + tierColor + '">' + tier + '</span></div>' +
+    '<p class="mt"><strong style="color:var(--text-hi)">Your next steps:</strong></p>' +
+    '<ul style="padding-left:20px;margin-top:8px">' + STEPS[tier].map(s => '<li style="color:var(--text-lo);margin-bottom:8px">' + esc(s) + '</li>').join('') + '</ul>' +
+    '<div class="capture-after"><label for="qz-email">Email me my readiness plan (optional)</label>' +
+    '<div class="row"><input type="email" id="qz-email" placeholder="you@email.com"><button class="btn btn-sm" id="qz-send">Send it</button></div>' +
+    '<p class="hint hidden" id="qz-sent" style="color:var(--ok)">Got it — your plan is on the way.</p></div>' +
+    '<button class="btn btn-ghost btn-sm mt" id="qz-retake">Retake quiz</button></div>';
+  $('#qz-send').addEventListener('click', () => {
+    const email = $('#qz-email').value.trim();
+    if (!validEmail(email)) { $('#qz-email').focus(); return; }
+    saveLead({
+      source: 'quiz', type: 'buyer', email, timeline, preApproved,
+      details: { quizScore: score, quizTier: tier, quizAnswers: QZ.answers.map((v, i) => QUIZ[i].opts[v][0]) }
+    });
+    $('#qz-sent').classList.remove('hidden');
+  });
+  $('#qz-retake').addEventListener('click', () => { QZ.i = 0; QZ.answers = []; quizRender(); });
+}
+
+/* ================= "Ask the Guide" AI chat ================= */
+const SYSTEM_PROMPT = `You are "The Guide" for Indy Home Compass, a friendly Indianapolis
+real estate assistant. You help buyers and sellers understand the
+process, costs, and timing of real estate in the Indianapolis area.
+
+Rules:
+- Be warm, plain-spoken, and concise (2-4 short paragraphs max).
+- You are NOT a real estate agent, lawyer, or lender. For pricing a
+  specific home, negotiations, legal or loan decisions, recommend
+  connecting with a vetted local agent or lender.
+- Never invent specific market statistics, rates, or property values.
+  Speak in general principles and typical ranges, and say when
+  something needs current local data.
+- If the user shows buying or selling intent (mentions a timeline,
+  an address, being pre-approved, or asks what their home is worth),
+  offer once: "I can have Mike, the licensed pro behind this site,
+  follow up with specifics -- want to leave your name and number?"
+  Do not repeat the offer more than twice per conversation.
+- Stay on topic: Indianapolis-area residential real estate, moving,
+  home finance basics. Politely decline anything else.
+- Never discuss steering, demographics of neighborhoods, or anything
+  that could violate fair housing law. If asked "is X a good/safe
+  neighborhood," redirect to objective factors (commute, budget,
+  home styles, the user's own priorities) and suggest visiting.`;
+
+const CHAT = { msgs: [], userCount: 0, captureShown: false, greeted: false, busy: false };
+const QUICK = [
+  ['What does selling cost?', 'What does it cost to sell a house?'],
+  ['Am I ready to buy?', 'Am I ready to buy a home?'],
+  ["What's my home worth?", "What's my home worth?"]
+];
+
+function chatOpen() {
+  $('#chat-panel').classList.add('open');
+  $('#chat-fab').style.display = 'none';
+  if (!CHAT.greeted) {
+    CHAT.greeted = true;
+    botSay("Hi! I'm the Guide — ask me anything about buying or selling a home in the Indianapolis area: costs, timing, the process, what to expect. What's on your mind?");
+    renderQuick();
+  }
+  $('#chat-input').focus();
+}
+function chatClose() {
+  $('#chat-panel').classList.remove('open');
+  $('#chat-fab').style.display = 'flex';
+}
+$('#chat-fab').addEventListener('click', chatOpen);
+$('#chat-close').addEventListener('click', chatClose);
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-open-chat]');
+  if (a) { e.preventDefault(); chatOpen(); }
+});
+
+function addMsg(role, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'user' ? 'msg-user' : 'msg-bot');
+  div.textContent = text;
+  $('#chat-msgs').appendChild(div);
+  $('#chat-msgs').scrollTop = $('#chat-msgs').scrollHeight;
+}
+function botSay(text) { CHAT.msgs.push({ role: 'assistant', content: text }); addMsg('assistant', text); }
+function renderQuick() {
+  $('#chat-quick').innerHTML = QUICK.map((q, i) => '<button data-q="' + i + '">' + esc(q[0]) + '</button>').join('');
+}
+$('#chat-quick').addEventListener('click', e => {
+  const b = e.target.closest('button[data-q]');
+  if (b) chatSend(QUICK[+b.dataset.q][1]);
+});
+$('#chat-send').addEventListener('click', () => chatSend());
+$('#chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') chatSend(); });
+
+function chatSend(preset) {
+  if (CHAT.busy) return;
+  const input = $('#chat-input');
+  const text = (preset || input.value).trim();
+  if (!text) return;
+  input.value = '';
+  $('#chat-quick').innerHTML = '';
+  CHAT.msgs.push({ role: 'user', content: text });
+  addMsg('user', text);
+  CHAT.userCount++;
+  respond(text);
+}
+
+function respond(userText) {
+  const key = String(getSettings().apiKey || '').trim();
+  const typing = document.createElement('div');
+  typing.className = 'typing'; typing.textContent = 'The Guide is typing…';
+  $('#chat-msgs').appendChild(typing);
+  $('#chat-msgs').scrollTop = $('#chat-msgs').scrollHeight;
+  CHAT.busy = true;
+  const done = reply => {
+    typing.remove(); CHAT.busy = false;
+    botSay(reply);
+    maybeOfferCapture();
+  };
+  if (!key) { setTimeout(() => done(fallbackReply(userText)), 450); return; }
+  fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: getSettings().model || 'claude-sonnet-4-6',
+      max_tokens: 1000,
+      system: SYSTEM_PROMPT,
+      messages: CHAT.msgs.slice(-20)
+    })
+  }).then(r => {
+    if (!r.ok) throw new Error('api ' + r.status);
+    return r.json();
+  }).then(j => {
+    const txt = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
+    done(txt || fallbackReply(userText));
+  }).catch(() => {
+    done("I'm having trouble reaching my full brain right now, but here's what I can tell you:\n\n" + fallbackReply(userText));
+  });
+}
+
+function fallbackReply(t) {
+  const s = t.toLowerCase();
+  if (/(safe|good|bad|crime|danger).*(neighborhood|area|part of)|((neighborhood|area).*(safe|good|bad|crime))/.test(s))
+    return "I can't rate neighborhoods — fair housing law (and basic fairness) means that call is yours to make. What I can do: help you weigh objective factors like commute time, budget fit, home styles and age, and your own priorities. The best move is visiting at different times of day. Want help building that checklist?";
+  if (/(cost|fee|commission|expense).*(sell)|sell.*(cost|fee|commission)/.test(s) || /net proceeds/.test(s))
+    return "Selling typically costs 7–9% of the sale price all-in: agent commission (commonly ~6% total, negotiable), seller closing costs around 1–2% (in Indiana that often includes the buyer's title insurance), plus any repairs negotiated after inspection — and then your mortgage payoff comes out of the rest. The Net Proceeds Calculator on the Tools page does the exact math for your numbers in about 30 seconds.";
+  if (/(worth|value|valuation|cma|zestimate)/.test(s))
+    return "Instant online estimates routinely miss by 5–10% in Indy's block-by-block market. The honest answer comes from recent comparable sales near your home. Our 60-second Home Value Check gets you a human-prepared report within 24 hours — free, no obligation. Want me to point you there? It's the 'What's My Home Worth' link up top.";
+  if (/(ready|afford|budget|qualify|down payment|credit)/.test(s))
+    return "Readiness comes down to five things: steady income (2+ years), workable credit (580s possible, 670+ gets better rates), cash for down payment AND closing costs, debts under control, and planning to stay 3+ years. The Readiness Quiz on the Tools page scores you on all five in about a minute, and the Affordability Calculator turns your income into a realistic price range.";
+  if (/(pre.?approv|lender|mortgage|loan|rate|ihcda|first.?time)/.test(s))
+    return "Get pre-approved BEFORE house hunting — sellers won't take offers seriously without the letter. Shop 2–3 lenders (quotes within a short window count as one credit pull). If you're a first-time buyer in Indiana, ask lenders about IHCDA's First Place down-payment assistance and the Mortgage Credit Certificate — income and price limits apply, and details change, so verify what's current.";
+  if (/(buy|buying|offer|earnest|inspect|closing)/.test(s))
+    return "The buyer journey in a nutshell: confirm you're ready → set a real budget → get pre-approved → tour with a clear needs-vs-wants list → make an offer (price, earnest money ~1%, contingencies) → inspection, appraisal, and about 30–45 days to closing. The Buyer Roadmap on this site walks through all eight steps in plain English — and I'm happy to go deeper on any one of them.";
+  if (/(sell|selling|list|stage|agent)/.test(s))
+    return "The seller journey: decide if the timing's right → find out what it's actually worth → understand costs (~7–9% all-in) → prep smart (fix what kills deals, skip the remodel) → pick an agent by track record → price honestly from day one → navigate inspection and appraisal → close. The Seller Roadmap here covers all eight steps. Which part are you weighing right now?";
+  if (/(timeline|how long|when|market|spring)/.test(s))
+    return "Typical timelines: an accepted offer takes about 30–45 days to close in Indiana. For sellers, spring (March–June) brings the most buyers; for buyers, late fall and winter mean less competition. But your life timing matters more than market timing — most people start researching 6–18 months out, which is exactly what this site is built for.";
+  return "Happy to help with that. I cover the Indianapolis home buying and selling process — costs, timing, readiness, offers, closing. Try one of the quick questions below, or ask me anything specific. And if you'd like real numbers for your situation, the free tools on this site (value check, affordability calculator, readiness quiz) take about a minute each." + renderQuickSoon();
+}
+function renderQuickSoon() { setTimeout(renderQuick, 100); return ''; }
+
+function maybeOfferCapture() {
+  if (CHAT.captureShown || CHAT.userCount < 3) return;
+  CHAT.captureShown = true;
+  const box = document.createElement('div');
+  box.className = 'chat-capture';
+  box.innerHTML =
+    '<p style="font-size:.88rem;color:var(--text-hi);margin-bottom:10px">Want me to have Mike, the licensed pro behind this site, follow up with specifics? Drop your name and number.</p>' +
+    '<div class="field"><input type="text" id="cc-name" placeholder="Name" aria-label="Name"></div>' +
+    '<div class="field"><input type="tel" id="cc-phone" placeholder="Phone" aria-label="Phone"></div>' +
+    '<label class="check" style="margin-bottom:10px"><input type="checkbox" id="cc-consent">It’s okay to text me about my request.</label>' +
+    '<button class="btn btn-sm btn-block" id="cc-save">Have Mike follow up</button>' +
+    '<p class="hint" style="margin-top:6px">Or just keep chatting — no pressure.</p>';
+  $('#chat-msgs').appendChild(box);
+  $('#chat-msgs').scrollTop = $('#chat-msgs').scrollHeight;
+  $('#cc-save').addEventListener('click', () => {
+    const name = $('#cc-name').value.trim(), phone = $('#cc-phone').value.trim();
+    if (!name || digits(phone).length < 7) { $('#cc-name').focus(); return; }
+    const lead = saveLead({
+      source: 'chat', type: 'unknown', name, phone,
+      timeline: 'curious', consent: $('#cc-consent').checked,
+      details: { chatMessages: CHAT.userCount, transcript: CHAT.msgs.slice(-20) }
+    });
+    const logs = store.get('ihc_chatlogs', []);
+    logs.push({ leadId: lead.id, at: new Date().toISOString(), msgs: CHAT.msgs.slice(-20) });
+    store.set('ihc_chatlogs', logs);
+    box.innerHTML = '<p style="font-size:.9rem;color:var(--ok)">✓ Got it — Mike will reach out personally, usually within the hour during the day. Keep chatting if you have more questions!</p>';
+  });
+}
+
+/* ================= Admin dashboard ================= */
+async function sha256(str) {
+  if (window.crypto && crypto.subtle && window.isSecureContext !== false) {
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch (e) { /* fall through */ }
+  }
+  let h1 = 0x811c9dc5; /* FNV-1a fallback for non-secure contexts; deterrence only */
+  for (let i = 0; i < str.length; i++) { h1 ^= str.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0; }
+  return 'fnv-' + h1.toString(16);
+}
+
+const Admin = {
+  tab: 'today',
+  pinFails: 0,
+  lockUntil: 0,
+  unlocked() { try { return sessionStorage.getItem('ihc_admin_ok') === '1'; } catch (e) { return mem.__adminOk === true; } },
+  setUnlocked() { try { sessionStorage.setItem('ihc_admin_ok', '1'); } catch (e) { mem.__adminOk = true; } },
+
+  render() {
+    const root = $('#admin-root');
+    const st = getSettings();
+    if (!st.adminPinHash) { this.renderPinSetup(root); return; }
+    if (!this.unlocked()) { this.renderPinGate(root); return; }
+    this.renderDash(root);
+  },
+
+  renderPinSetup(root) {
+    root.innerHTML =
+      '<div class="card" style="max-width:420px;margin:40px auto"><p class="eyebrow">Admin · First Run</p>' +
+      '<h2 class="mb">Set your admin PIN</h2>' +
+      '<p class="mb" style="font-size:.9rem">Pick a 4-digit PIN. You’ll use it to open the lead dashboard on this device.</p>' +
+      '<div class="field"><label for="pin-new">New 4-digit PIN</label><input type="password" id="pin-new" inputmode="numeric" maxlength="4" autocomplete="off"></div>' +
+      '<div class="field"><label for="pin-confirm">Confirm PIN</label><input type="password" id="pin-confirm" inputmode="numeric" maxlength="4" autocomplete="off"></div>' +
+      '<p class="form-err" id="pin-err"></p>' +
+      '<button class="btn btn-block" id="pin-set">Set PIN & open dashboard</button></div>';
+    $('#pin-set').addEventListener('click', async () => {
+      const a = $('#pin-new').value, b = $('#pin-confirm').value, err = $('#pin-err');
+      if (!/^\d{4}$/.test(a)) { err.textContent = 'PIN must be exactly 4 digits.'; err.style.display = 'block'; return; }
+      if (a !== b) { err.textContent = 'PINs don’t match.'; err.style.display = 'block'; return; }
+      const st = getSettings(); st.adminPinHash = await sha256(a); setSettings(st);
+      this.setUnlocked(); this.render();
+    });
+  },
+
+  renderPinGate(root) {
+    const locked = Date.now() < this.lockUntil;
+    root.innerHTML =
+      '<div class="card" style="max-width:420px;margin:40px auto"><p class="eyebrow">Admin</p>' +
+      '<h2 class="mb">Enter PIN</h2>' +
+      '<div class="field"><input type="password" id="pin-in" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN"' + (locked ? ' disabled' : '') + '></div>' +
+      '<p class="form-err" id="pin-err"' + (locked ? ' style="display:block"' : '') + '>' +
+      (locked ? 'Too many attempts — locked for 60 seconds.' : '') + '</p>' +
+      '<button class="btn btn-block" id="pin-go"' + (locked ? ' disabled' : '') + '>Unlock</button></div>';
+    if (locked) { setTimeout(() => { if (location.hash === '#admin') this.render(); }, this.lockUntil - Date.now() + 100); return; }
+    const tryPin = async () => {
+      const v = $('#pin-in').value;
+      if ((await sha256(v)) === getSettings().adminPinHash) {
+        this.pinFails = 0; this.setUnlocked(); this.render(); return;
+      }
+      this.pinFails++;
+      if (this.pinFails >= 3) { this.pinFails = 0; this.lockUntil = Date.now() + 60000; this.render(); return; }
+      const err = $('#pin-err');
+      err.textContent = 'Wrong PIN — ' + (3 - this.pinFails) + ' attempt' + (this.pinFails === 2 ? '' : 's') + ' left.';
+      err.style.display = 'block';
+      $('#pin-in').value = ''; $('#pin-in').focus();
+    };
+    $('#pin-go').addEventListener('click', tryPin);
+    $('#pin-in').addEventListener('keydown', e => { if (e.key === 'Enter') tryPin(); });
+    $('#pin-in').focus();
+  },
+
+  renderDash(root) {
+    const leads = getLeads();
+    const hotNew = leads.filter(l => l.tier === 'hot' && l.stage === 'new').length;
+    const unsynced = leads.filter(l => !l.synced).length;
+    let html = '<p class="eyebrow">Admin Dashboard</p><h2>Lead pipeline</h2>';
+    if (!persistent) html += '<div class="banner banner-warn mt">⚠ Browser storage is unavailable (private mode?). Leads will be lost when this tab closes — configure the Formspree relay so every lead still reaches your email.</div>';
+    if (hotNew) html += '<div class="banner banner-hot mt">🔥 ' + hotNew + ' HOT lead' + (hotNew > 1 ? 's' : '') + ' waiting — contact within the hour. Speed-to-lead wins.</div>';
+    if (unsynced) html += '<div class="banner banner-warn mt">' + unsynced + ' lead' + (unsynced > 1 ? 's' : '') + ' not yet relayed to email' + (getSettings().formspree ? '' : ' — add your Formspree endpoint in Settings') + '.</div>';
+    html += '<div class="admin-bar">' +
+      ['today','board','stats','settings'].map(t =>
+        '<button data-tab="' + t + '" class="' + (this.tab === t ? 'on' : '') + '">' +
+        ({ today: 'Today', board: 'Pipeline', stats: 'Stats', settings: 'Settings' })[t] + '</button>').join('') +
+      '</div><div id="admin-body"></div>';
+    root.innerHTML = html;
+    $$('.admin-bar button', root).forEach(b => b.addEventListener('click', () => { this.tab = b.dataset.tab; this.render(); }));
+    const body = $('#admin-body');
+    if (this.tab === 'today') this.renderToday(body);
+    else if (this.tab === 'board') this.renderBoard(body);
+    else if (this.tab === 'stats') this.renderStats(body);
+    else this.renderSettings(body);
+  },
+
+  leadCardHtml(l) {
+    const age = Math.floor((Date.now() - new Date(l.createdAt)) / 86400000);
+    const overdue = l.nextTouch && new Date(l.nextTouch) < today0();
+    return '<div class="lead-card" data-lead="' + l.id + '">' +
+      '<b>' + esc(l.name || l.email || l.phone || '(no name)') + '</b>' +
+      '<div class="meta"><span class="badge badge-' + l.tier + '">' + l.tier + '</span>' +
+      '<span>' + esc(SOURCE_LABEL[l.source] || l.source) + '</span>' +
+      '<span>' + (age === 0 ? 'today' : age + 'd') + '</span>' +
+      (l.nextTouch ? '<span class="' + (overdue ? 'due' : '') + '">touch ' + esc(l.nextTouch.slice(0, 10)) + '</span>' : '') +
+      (!l.synced ? '<span class="badge badge-unsynced">unsynced</span>' : '') +
+      '</div></div>';
+  },
+  wireCards(el) {
+    $$('.lead-card', el).forEach(c => c.addEventListener('click', () => this.openLead(c.dataset.lead)));
+  },
+
+  renderToday(body) {
+    const leads = getLeads().filter(l => l.stage !== 'closed' && l.stage !== 'dead');
+    const byHot = (a, b) => b.score - a.score;
+    const t0 = today0(), t1 = new Date(t0.getTime() + 86400000);
+    const overdue = leads.filter(l => l.nextTouch && new Date(l.nextTouch) < t0).sort(byHot);
+    const dueToday = leads.filter(l => l.nextTouch && new Date(l.nextTouch) >= t0 && new Date(l.nextTouch) < t1).sort(byHot);
+    const fresh = leads.filter(l => l.stage === 'new').sort(byHot);
+    const section = (title, arr) =>
+      '<h3 class="mt mb">' + title + ' (' + arr.length + ')</h3>' +
+      (arr.length ? arr.map(l => this.leadCardHtml(l)).join('') : '<p style="font-size:.88rem">Nothing here. ✓</p>');
+    body.innerHTML =
+      '<p style="font-size:.9rem" class="mb">Work this screen for 10 minutes a day: overdue first, then today, then new.</p>' +
+      section('🔴 Overdue touches', overdue) +
+      section('📅 Due today', dueToday) +
+      section('✨ New & uncontacted', fresh);
+    this.wireCards(body);
+  },
+
+  renderBoard(body) {
+    const leads = getLeads();
+    body.innerHTML = '<div class="board">' + STAGES.map(st => {
+      const arr = leads.filter(l => l.stage === st).sort((a, b) => b.score - a.score);
+      return '<div class="col"><h4>' + STAGE_LABEL[st] + ' (' + arr.length + ')</h4>' +
+        arr.map(l => this.leadCardHtml(l)).join('') + '</div>';
+    }).join('') + '</div>';
+    this.wireCards(body);
+  },
+
+  renderStats(body) {
+    const leads = getLeads();
+    const now = new Date();
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const thisMonth = leads.filter(l => new Date(l.createdAt) >= monthStart).length;
+    const hot = leads.filter(l => l.tier === 'hot').length;
+    const handoffs = leads.filter(l => ['handed_off', 'closed'].includes(l.stage)).length;
+    const resp = leads.filter(l => l.contactedAt)
+      .map(l => (new Date(l.contactedAt) - new Date(l.createdAt)) / 60000);
+    const avgResp = resp.length ? Math.round(resp.reduce((a, b) => a + b, 0) / resp.length) : null;
+    const bySource = {};
+    leads.forEach(l => { bySource[l.source] = (bySource[l.source] || 0) + 1; });
+    body.innerHTML =
+      '<div class="stats-strip">' +
+      '<div class="stat"><b>' + leads.length + '</b><span>total leads</span></div>' +
+      '<div class="stat"><b>' + thisMonth + '</b><span>this month</span></div>' +
+      '<div class="stat"><b>' + hot + '</b><span>hot</span></div>' +
+      '<div class="stat"><b>' + handoffs + '</b><span>handoffs</span></div>' +
+      '<div class="stat"><b>' + (avgResp == null ? '—' : avgResp < 60 ? avgResp + 'm' : Math.round(avgResp / 60) + 'h') + '</b><span>avg response</span></div>' +
+      '</div><h3 class="mb">Leads by source</h3>' +
+      (Object.keys(bySource).length
+        ? '<div class="card">' + Object.entries(bySource).sort((a, b) => b[1] - a[1]).map(([s, n]) =>
+            '<div class="kv"><span>' + esc(SOURCE_LABEL[s] || s) + '</span><span style="color:var(--text-hi)">' + n + '</span></div>').join('') + '</div>'
+        : '<p style="font-size:.9rem">No leads yet — share the value check link to get the first one.</p>');
+  },
+
+  renderSettings(body) {
+    const st = getSettings();
+    body.innerHTML =
+      '<div class="grid grid-2">' +
+      '<div class="card"><h3 class="mb">Connections</h3>' +
+      '<div class="field"><label for="set-formspree">Formspree endpoint (lead relay → your email)</label>' +
+      '<input type="url" id="set-formspree" placeholder="https://formspree.io/f/xxxxxxxx" value="' + esc(st.formspree || '') + '">' +
+      '<div class="hint">Free at formspree.io — every lead is POSTed here so it reaches your inbox instantly.</div></div>' +
+      '<div class="field"><label for="set-apikey">Claude API key (powers live chat; optional)</label>' +
+      '<input type="password" id="set-apikey" placeholder="sk-ant-…" value="' + esc(st.apiKey || '') + '">' +
+      '<div class="hint">Without a key, chat runs in built-in guide mode — still fully useful.</div></div>' +
+      '<div class="field"><label for="set-notify">Notification email</label>' +
+      '<input type="email" id="set-notify" value="' + esc(st.notifyEmail || '') + '"></div></div>' +
+      '<div class="card"><h3 class="mb">Handoff agent (Carpenter Realtors)</h3>' +
+      '<div class="field"><label for="set-agentname">Agent name</label><input type="text" id="set-agentname" value="' + esc(st.agentName || '') + '"></div>' +
+      '<div class="field"><label for="set-agentphone">Agent phone</label><input type="tel" id="set-agentphone" value="' + esc(st.agentPhone || '') + '"></div>' +
+      '<h3 class="mb mt">Change PIN</h3>' +
+      '<div class="field"><label for="set-pin">New 4-digit PIN (leave blank to keep)</label>' +
+      '<input type="password" id="set-pin" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>' +
+      '</div>' +
+      '<button class="btn mt" id="set-save">Save settings</button> ' +
+      '<span class="hint hidden" id="set-saved" style="color:var(--ok)">Saved ✓</span>' +
+      '<div class="card mt"><h3 class="mb">Data</h3>' +
+      '<div class="quick-actions">' +
+      '<button class="btn btn-ghost btn-sm" id="exp-csv">Export leads CSV</button>' +
+      '<button class="btn btn-ghost btn-sm" id="exp-json">Download JSON backup</button>' +
+      '<label class="btn btn-ghost btn-sm" style="cursor:pointer">Restore from backup<input type="file" id="imp-json" accept=".json" class="hidden"></label>' +
+      '</div><p class="hint">Backup includes leads, settings, and chat logs. Restoring replaces current data.</p></div>';
+    $('#set-save').addEventListener('click', async () => {
+      const s = getSettings();
+      s.formspree = $('#set-formspree').value.trim();
+      s.apiKey = $('#set-apikey').value.trim();
+      s.notifyEmail = $('#set-notify').value.trim();
+      s.agentName = $('#set-agentname').value.trim();
+      s.agentPhone = $('#set-agentphone').value.trim();
+      const pin = $('#set-pin').value;
+      if (pin) {
+        if (!/^\d{4}$/.test(pin)) { alert('PIN must be exactly 4 digits.'); return; }
+        s.adminPinHash = await sha256(pin);
+      }
+      setSettings(s);
+      $('#set-saved').classList.remove('hidden');
+      setTimeout(() => $('#set-saved') && $('#set-saved').classList.add('hidden'), 2000);
+    });
+    $('#exp-csv').addEventListener('click', () => {
+      const cols = ['id','createdAt','name','phone','email','type','source','timeline','score','tier','stage','address','zip','consent','synced','nextTouch','notes'];
+      const rows = getLeads().map(l => cols.map(c => {
+        let v = c === 'notes' ? (l.notes || []).map(n => n.at.slice(0, 10) + ': ' + n.text).join(' | ') : l[c];
+        if (v == null) v = '';
+        v = String(v);
+        return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }).join(','));
+      download('ihc-leads-' + new Date().toISOString().slice(0, 10) + '.csv', [cols.join(',')].concat(rows).join('\n'), 'text/csv');
+    });
+    $('#exp-json').addEventListener('click', () => {
+      download('ihc-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({
+        meta: store.get('ihc_meta'), leads: getLeads(), settings: getSettings(), chatlogs: store.get('ihc_chatlogs', [])
+      }, null, 2), 'application/json');
+    });
+    $('#imp-json').addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(reader.result);
+          if (!Array.isArray(d.leads)) throw new Error('bad file');
+          if (!confirm('Replace ALL current data with this backup (' + d.leads.length + ' leads)?')) return;
+          setLeads(d.leads);
+          if (d.settings) setSettings(d.settings);
+          if (d.chatlogs) store.set('ihc_chatlogs', d.chatlogs);
+          if (d.meta) store.set('ihc_meta', d.meta);
+          Admin.render();
+        } catch (err) { alert('That file doesn’t look like an Indy Home Compass backup.'); }
+      };
+      reader.readAsText(f);
+    });
+  },
+
+  openLead(id) {
+    const lead = getLeads().find(l => l.id === id);
+    if (!lead) return;
+    const st = getSettings();
+    const first = (lead.name || '').split(' ')[0] || 'there';
+    const smsBody = encodeURIComponent('Hi ' + first + ", it's Mike from Indy Home Compass -- you just used our " +
+      (SOURCE_LABEL[lead.source] || 'site') + ". I'm putting your info together now. Any specific questions I should answer while I'm at it?");
+    const log = store.get('ihc_chatlogs', []).filter(c => c.leadId === id);
+    const transcript = (lead.details && lead.details.transcript) || (log.length ? log[log.length - 1].msgs : null);
+    const box = $('#lead-modal-box');
+    box.innerHTML =
+      '<div class="modal-head"><h3>' + esc(lead.name || '(no name)') + ' <span class="badge badge-' + lead.tier + '">' + lead.tier + '</span>' +
+      (!lead.synced ? ' <span class="badge badge-unsynced">unsynced</span>' : '') + '</h3>' +
+      '<button class="modal-close" data-close-modal aria-label="Close">×</button></div>' +
+      '<div class="kv">' +
+      '<span>Score</span><span>' + lead.score + '/100</span>' +
+      '<span>Source</span><span>' + esc(SOURCE_LABEL[lead.source] || lead.source) + '</span>' +
+      '<span>Type</span><span>' + esc(lead.type) + '</span>' +
+      '<span>Timeline</span><span>' + esc(lead.timeline) + '</span>' +
+      '<span>Phone</span><span>' + esc(lead.phone || '—') + (lead.consent ? ' · texting OK' : lead.phone ? ' · NO texting consent' : '') + '</span>' +
+      '<span>Email</span><span>' + esc(lead.email || '—') + '</span>' +
+      (lead.address ? '<span>Address</span><span>' + esc(lead.address) + ', ' + esc(lead.zip) + '</span>' : '') +
+      '<span>Created</span><span>' + esc(lead.createdAt.slice(0, 16).replace('T', ' ')) + '</span>' +
+      (lead.preApproved != null ? '<span>Pre-approved</span><span>' + (lead.preApproved ? 'yes' : 'no') + '</span>' : '') +
+      '</div>' +
+      '<details><summary style="cursor:pointer;color:var(--brass);font-size:.85rem">Score breakdown & captured details</summary>' +
+      '<ul class="score-list">' + (lead.scoreBreakdown || []).map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' +
+      '<pre style="font-size:.75rem;color:var(--text-lo);white-space:pre-wrap;background:var(--ink-900);padding:10px;border-radius:8px;overflow-x:auto">' +
+      esc(JSON.stringify(lead.details, null, 2)) + '</pre></details>' +
+      (transcript ? '<details><summary style="cursor:pointer;color:var(--brass);font-size:.85rem">Chat transcript</summary>' +
+        '<div style="font-size:.82rem;color:var(--text-lo);max-height:160px;overflow-y:auto;margin-top:8px">' +
+        transcript.map(m => '<p style="margin-bottom:6px"><strong style="color:var(--text-hi)">' + (m.role === 'user' ? 'Visitor' : 'Guide') + ':</strong> ' + esc(m.content) + '</p>').join('') +
+        '</div></details>' : '') +
+      '<div class="quick-actions">' +
+      (lead.phone ? '<a class="btn btn-sm" href="tel:' + esc(digits(lead.phone)) + '">📞 Call</a>' : '') +
+      (lead.phone && lead.consent ? '<a class="btn btn-sm" href="sms:' + esc(digits(lead.phone)) + '?&body=' + smsBody + '">💬 Text</a>' : '') +
+      (lead.email ? '<a class="btn btn-sm" href="mailto:' + esc(lead.email) + '?subject=' + encodeURIComponent('Your Indy Home Compass report') + '">✉️ Email</a>' : '') +
+      (!lead.synced ? '<button class="btn btn-ghost btn-sm" id="ld-resync">↻ Retry relay</button>' : '') +
+      '</div>' +
+      '<div class="grid grid-2 mt">' +
+      '<div class="field"><label for="ld-stage">Stage</label><select id="ld-stage">' +
+      STAGES.map(s => '<option value="' + s + '"' + (lead.stage === s ? ' selected' : '') + '>' + STAGE_LABEL[s] + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label for="ld-touch">Next touch</label><input type="date" id="ld-touch" value="' + (lead.nextTouch ? lead.nextTouch.slice(0, 10) : '') + '"></div>' +
+      '</div>' +
+      '<h3 class="mb" style="font-size:1rem">Notes</h3>' +
+      '<div class="note-log">' + (lead.notes.length
+        ? lead.notes.slice().reverse().map(n => '<div><b>' + esc(n.at.slice(0, 16).replace('T', ' ')) + '</b>' + esc(n.text) + '</div>').join('')
+        : '<p style="font-size:.85rem">No notes yet.</p>') + '</div>' +
+      '<div style="display:flex;gap:8px"><input type="text" id="ld-note" placeholder="Add a note…" style="flex:1"><button class="btn btn-sm" id="ld-addnote">Add</button></div>' +
+      '<div class="quick-actions mt"><button class="btn btn-ghost btn-sm" id="ld-delete" style="border-color:var(--hot);color:var(--hot)">Delete lead (privacy request)</button></div>';
+    openModal('lead-modal');
+
+    const update = fn => {
+      const leads = getLeads();
+      const l = leads.find(x => x.id === id);
+      if (!l) return;
+      fn(l); l.updatedAt = new Date().toISOString();
+      setLeads(leads); this.render();
+    };
+    $('#ld-stage').addEventListener('change', e => {
+      const v = e.target.value;
+      if (v === 'handed_off') { e.target.value = lead.stage; this.startHandoff(id); return; }
+      update(l => {
+        l.stage = v;
+        if (v === 'contacted' && !l.contactedAt) l.contactedAt = new Date().toISOString();
+        l.notes.push({ at: new Date().toISOString(), text: 'Stage → ' + STAGE_LABEL[v] });
+      });
+      this.openLead(id);
+    });
+    $('#ld-touch').addEventListener('change', e => update(l => { l.nextTouch = e.target.value || null; }));
+    $('#ld-addnote').addEventListener('click', () => {
+      const t = $('#ld-note').value.trim();
+      if (!t) return;
+      update(l => l.notes.push({ at: new Date().toISOString(), text: t }));
+      this.openLead(id);
+    });
+    const resync = $('#ld-resync');
+    if (resync) resync.addEventListener('click', () => { relayLead(lead); closeModal(resync); });
+    $('#ld-delete').addEventListener('click', () => {
+      if (!confirm('Permanently delete this lead and its data?')) return;
+      setLeads(getLeads().filter(l => l.id !== id));
+      store.set('ihc_chatlogs', store.get('ihc_chatlogs', []).filter(c => c.leadId !== id));
+      $('#lead-modal').classList.remove('open');
+      this.render();
+    });
+  },
+
+  startHandoff(id) {
+    $('#lead-modal').classList.remove('open');
+    ['ho-1','ho-2','ho-3'].forEach(i => { $('#' + i).checked = false; });
+    const d = new Date(Date.now() + 7 * 86400000);
+    $('#ho-date').value = d.toISOString().slice(0, 10);
+    $('#ho-err').style.display = 'none';
+    openModal('handoff-modal');
+    const btn = $('#ho-confirm');
+    const fresh = btn.cloneNode(true);
+    btn.parentNode.replaceChild(fresh, btn);
+    fresh.addEventListener('click', () => {
+      if (!$('#ho-1').checked || !$('#ho-2').checked || !$('#ho-3').checked) { $('#ho-err').style.display = 'block'; return; }
+      const leads = getLeads();
+      const l = leads.find(x => x.id === id);
+      if (l) {
+        l.stage = 'handed_off';
+        l.nextTouch = $('#ho-date').value || null;
+        l.updatedAt = new Date().toISOString();
+        l.notes.push({ at: new Date().toISOString(), text: 'Handed off to ' + (getSettings().agentName || 'Carpenter agent') + ' — referral agreement signed, intro made, follow-up ' + ($('#ho-date').value || 'set') });
+        setLeads(leads);
+      }
+      $('#handoff-modal').classList.remove('open');
+      this.render();
+    });
+  }
+};
+
+function download(name, content, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ================= boot ================= */
+route();
+})();
+</script>
+</body>
+</html>
